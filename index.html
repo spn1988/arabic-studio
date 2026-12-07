@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arabic Letter Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: calm, focused study
+   IDEA a zellige-tiled study desk: lapis tiles, saffron for what you've mastered
+   PICTURE the large study card with the letter in calligraphic naskh and its four joined forms
+   COLOUR white ground, lapis #1f3fa8 dominant, deep teal #0f6b62 support, saffron #f2a516 accent
+   TYPE Amiri for Arabic, Readex Pro for Latin
+   LAYOUT laptop: lapis header band with tabs, card left + tile board right; phone: card, then board */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#0d1433,#eef1ff);--mute:light-dark(#4a5275,#a9b2d6);--lapis:light-dark(#1f3fa8,#2c4fc4);--lapis2:light-dark(#e8edfb,#16214d);--teal:light-dark(#0f6b62,#3fc0b0);--sun:#f2a516;--line:light-dark(#d6dcf0,#27336a);--card:light-dark(#ffffff,#111a40);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;margin:0;overflow-x:clip}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--lapis);color:#fff;position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:0}
+header svg.tile{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+.hrow{position:relative;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
+h1 .ar{font-weight:400;margin-left:.3em;color:var(--sun)}
+.sub{margin:6px 0 0;color:#dfe6ff;font-size:16px}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:#dfe6ff}
+.prog b{font-size:28px;color:#fff;font-variant-numeric:tabular-nums}
+.bar{width:160px;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);transition:width .4s}
+nav{position:relative;max-width:1240px;margin:22px auto 0;display:flex;gap:4px}
+nav button{font:inherit;font-weight:500;border:0;background:transparent;color:#dfe6ff;padding:12px 20px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px}
+nav button:hover{color:#fff;background:rgba(255,255,255,.1)}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding-block:28px 56px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;position:relative}
+.study{display:grid;gap:14px;text-align:center}
+.big{font-size:clamp(120px,18vw,200px);line-height:1.1;color:var(--lapis);margin:0}
+.name{font-size:24px;font-weight:700;margin:0}
+.name small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;direction:rtl}
+.forms div{background:var(--lapis2);border-radius:12px;padding:8px 4px}
+.forms .ar{font-size:40px;line-height:1.4;display:block}
+.forms span{font-size:13px;color:var(--mute);direction:ltr;display:block}
+.forms .na .ar{opacity:.25}
+.ex{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.ex .ar{font-size:36px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:500;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--lapis)}
+.btn.pri{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.btn.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:focus-visible,nav button:focus-visible,.tile-b:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.note{font-size:13px;color:var(--mute);margin:0}
+.board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;direction:rtl}
+@media(max-width:420px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile-b{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;position:relative;padding:0;font:inherit}
+.tile-b .ar{font-size:clamp(28px,3.4vw,40px);line-height:1}
+.tile-b em{position:absolute;bottom:3px;left:0;right:0;font-style:normal;font-size:13px;color:var(--mute);direction:ltr}
+.tile-b.on{background:var(--lapis);border-color:var(--lapis);color:#fff}.tile-b.on em{color:#dfe6ff}
+.tile-b.m::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+h2{font-size:22px;margin:0;letter-spacing:-.01em}
+.fc{min-height:360px;display:grid;place-items:center;text-align:center;gap:10px;cursor:pointer;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--lapis),var(--teal)) border-box;border:3px solid transparent}
+.fc .ar{font-size:clamp(48px,8vw,84px);line-height:1.3;color:var(--lapis)}
+.tr{font-size:20px;color:var(--teal);font-weight:500}
+.mean{font-size:26px;font-weight:700}
+.cat{font-size:13px;color:var(--mute)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--lapis2)}
+.list .ar{font-size:24px}
+.list .dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.list .dot.m{background:var(--sun)}
+.q{display:grid;gap:18px}
+.qprompt{text-align:center;padding:12px 0}
+.qprompt .ar{font-size:clamp(80px,14vw,150px);line-height:1.2;color:var(--lapis);display:block}
+.qprompt p{margin:0;color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts .btn{font-size:18px;min-height:56px}
+.opts .btn.right{background:var(--teal);border-color:var(--teal);color:#fff}
+.opts .btn.wrong{border-color:var(--bad);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.stats div{background:var(--lapis2);border-radius:12px;padding:12px 6px}
+.stats b{display:block;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.2}
+.stats span{font-size:13px;color:var(--mute)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg .btn{min-height:40px;padding:6px 14px;font-size:14px}
+.seg .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ck{margin-top:32px}
+.ck dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:14px 0 0;font-size:15px}
+.ck dt{color:var(--mute)}.ck dd{margin:0;overflow-wrap:anywhere}
+.ckLog{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--lapis2);font-weight:500}
+@media(max-width:480px){.ck dl{grid-template-columns:minmax(0,1fr)}.ck dd{margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="pad">
+  <svg class="tile" aria-hidden="true"><defs><pattern id="z" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="2"><rect x="17" y="17" width="30" height="30"/><rect x="17" y="17" width="30" height="30" transform="rotate(45 32 32)"/><circle cx="0" cy="0" r="10"/><circle cx="64" cy="0" r="10"/><circle cx="0" cy="64" r="10"/><circle cx="64" cy="64" r="10"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#z)"/></svg>
+  <div class="hrow">
+    <div><h1>Learn Arabic <span class="ar">تعلّم</span></h1><p class="sub">The 28 letters, everyday words, and a quiz to lock them in.</p></div>
+    <div class="prog"><div><b id="pN">0</b> / <span id="pT">52</span> mastered</div><div class="bar"><i id="pBar" style="width:0"></i></div></div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" id="t-letters" aria-selected="true" data-v="letters">Letters</button>
+    <button role="tab" id="t-words" aria-selected="false" data-v="words">Words</button>
+    <button role="tab" id="t-quiz" aria-selected="false" data-v="quiz">Quiz</button>
+  </nav>
+</header>
+
+<main class="pad">
+  <section id="v-letters" class="two">
+    <div class="card study" id="study"></div>
+    <div>
+      <div class="bh"><h2>The alphabet</h2><p class="note">Reads right to left. Gold dot = mastered in the quiz.</p></div>
+      <div class="board" id="board"></div>
+    </div>
+  </section>
+
+  <section id="v-words" class="two" hidden>
+    <div>
+      <div class="card fc" id="fc" tabindex="0" role="button" aria-label="Flip card"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="fPrev">Previous</button>
+        <button class="btn" id="fSay">Listen</button>
+        <button class="btn ok" id="fKnow">I know it</button>
+        <button class="btn pri" id="fNext">Next</button>
+      </div>
+      <p class="note" style="text-align:center;margin-top:10px" id="fCount"></p>
+    </div>
+    <div>
+      <div class="bh"><h2>Word list</h2><div class="seg" id="cats"></div></div>
+      <ul class="list" id="wlist"></ul>
+    </div>
+  </section>
+
+  <section id="v-quiz" class="two" hidden>
+    <div class="card q" id="quiz"></div>
+    <div style="display:grid;gap:16px">
+      <div class="stats"><div><b id="sC">0</b><span>Correct</span></div><div><b id="sS">0</b><span>Streak</span></div><div><b id="sB">0</b><span>Best streak</span></div></div>
+      <div class="card"><h2 style="margin-bottom:8px">Quiz mode</h2>
+        <div class="seg" id="qmode">
+          <button class="btn" data-m="l2s" aria-pressed="true">Letter → sound</button>
+          <button class="btn" data-m="w2e" aria-pressed="false">Arabic → English</button>
+          <button class="btn" data-m="e2w" aria-pressed="false">English → Arabic</button>
+        </div>
+        <p class="note" style="margin-top:12px">Answer an item right twice in a row to master it. A miss resets it.</p>
+        <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn" id="reset">Reset all progress</button><span class="note" id="resetMsg" style="align-self:center"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card ck" id="soundcheck">
+    <div class="bh"><h2>Sound check</h2><button class="btn pri" id="ckRun">Run sound check</button></div>
+    <p class="note">Says مرحبا and shows what your browser reports. On iPhone, make sure the silent switch is off and the volume is up.</p>
+    <div id="ckRes" hidden><dl id="ckList"></dl><p id="ckLog" class="ckLog"></p></div>
+  </section>
+</main>
+
+<script>
+{
+const L=[["ا","Alif","ā / a","like 'a' in father","أسد","asad","lion",1],["ب","Bā’","b","as in boy","باب","bāb","door"],["ت","Tā’","t","as in top","تفاح","tuffāḥ","apples"],["ث","Thā’","th","as in think","ثلج","thalj","snow"],["ج","Jīm","j","as in jam","جمل","jamal","camel"],["ح","Ḥā’","ḥ","a breathy h from the throat","حليب","ḥalīb","milk"],["خ","Khā’","kh","like 'ch' in Scottish loch","خبز","khubz","bread"],["د","Dāl","d","as in dog","دار","dār","house",1],["ذ","Dhāl","dh","like 'th' in this","ذهب","dhahab","gold",1],["ر","Rā’","r","a rolled r","رمل","raml","sand",1],["ز","Zāy","z","as in zoo","زيت","zayt","oil",1],["س","Sīn","s","as in sun","سمك","samak","fish"],["ش","Shīn","sh","as in ship","شمس","shams","sun"],["ص","Ṣād","ṣ","a heavy, deep s","صديق","ṣadīq","friend"],["ض","Ḍād","ḍ","a heavy, deep d","ضوء","ḍaw’","light"],["ط","Ṭā’","ṭ","a heavy, deep t","طائر","ṭā’ir","bird"],["ظ","Ẓā’","ẓ","a heavy 'th' as in this","ظل","ẓill","shade"],["ع","ʿAyn","ʿ","a squeeze in the throat","عين","ʿayn","eye"],["غ","Ghayn","gh","like a French gargled r","غيمة","ghayma","cloud"],["ف","Fā’","f","as in fun","فيل","fīl","elephant"],["ق","Qāf","q","a k from deep in the throat","قمر","qamar","moon"],["ك","Kāf","k","as in kite","كتاب","kitāb","book"],["ل","Lām","l","as in lamp","ليمون","laymūn","lemon"],["م","Mīm","m","as in moon","ماء","mā’","water"],["ن","Nūn","n","as in noon","نار","nār","fire"],["ه","Hā’","h","as in hat","هدية","hadiyya","gift"],["و","Wāw","w / ū","as in water, or 'oo'","ورد","ward","roses",1],["ي","Yā’","y / ī","as in yes, or 'ee'","يد","yad","hand"]].map(a=>({c:a[0],n:a[1],t:a[2],h:a[3],w:a[4],wt:a[5],wm:a[6],nj:!!a[7]}));
+const W=[["مرحبا","marḥaban","hello","Greetings"],["السلام عليكم","as-salāmu ʿalaykum","peace be upon you","Greetings"],["صباح الخير","ṣabāḥ al-khayr","good morning","Greetings"],["مساء الخير","masā’ al-khayr","good evening","Greetings"],["كيف حالك؟","kayfa ḥāluk?","how are you?","Greetings"],["مع السلامة","maʿa as-salāma","goodbye","Greetings"],["شكرا","shukran","thank you","Polite"],["عفوا","ʿafwan","you're welcome","Polite"],["من فضلك","min faḍlik","please","Polite"],["نعم","naʿam","yes","Polite"],["لا","lā","no","Polite"],["إن شاء الله","in shā’ Allāh","God willing","Polite"],["واحد","wāḥid","one","Numbers"],["اثنان","ithnān","two","Numbers"],["ثلاثة","thalātha","three","Numbers"],["أربعة","arbaʿa","four","Numbers"],["خمسة","khamsa","five","Numbers"],["قهوة","qahwa","coffee","Things"],["شاي","shāy","tea","Things"],["بيت","bayt","house","Things"],["كتاب","kitāb","book","Things"],["كبير","kabīr","big","Describing"],["صغير","ṣaghīr","small","Describing"],["جميل","jamīl","beautiful","Describing"]].map(a=>({a:a[0],t:a[1],e:a[2],g:a[3]}));
+const T="ـ",$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let S={view:"letters",li:1,wi:0,flip:false,cat:"All",mode:"l2s",m:{},c:0,s:0,b:0,q:null};
+try{const v=JSON.parse(localStorage.getItem("arabic-studio")||"null");if(v)Object.assign(S,v,{q:null})}catch(e){}
+const save=()=>{try{const{q,...k}=S;localStorage.setItem("arabic-studio",JSON.stringify(k))}catch(e){}};
+const mk=(k)=>(S.m[k]||0)>=2;
+const arVoice=()=>{try{return speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))}catch(e){return null}};
+function say(txt,log){const out=m=>{if(log)log(m)};try{const s=window.speechSynthesis;if(!s){out("This browser has no speech support.");return note("This browser has no speech support.")}
+const v=arVoice(),u=new SpeechSynthesisUtterance(txt);u.lang=v?v.lang:"ar-SA";if(v)u.voice=v;u.rate=.8;let started=false;
+u.onstart=()=>{started=true;out("Speaking now"+(v?" with "+v.name:"")+".")};u.onend=()=>out(started?"Finished speaking. If you heard nothing, check the volume and the silent switch.":"Ended without speaking.");u.onerror=e=>out("Speech error: "+(e.error||"unknown")+".");
+if(s.speaking||s.pending)s.cancel();s.resume();s.speak(u);
+setTimeout(()=>{if(!started){out("Speech never started. The browser blocked it or has no voice to use.");note("Speech didn't start. Try the sound check at the bottom of the page.")}},2500);
+if(!v&&s.getVoices().length)note("No Arabic voice found on this device; add one in your system's speech settings.")}catch(e){out("Speech failed: "+e.message);note("Speech failed on this device.")}}
+function note(m){document.querySelectorAll(".saynote").forEach(n=>n.textContent=m)}
+function check(){const r=[];let s;try{s=window.speechSynthesis}catch(e){}
+r.push(["Speech support",s?"Yes":"No"]);const all=s?s.getVoices():[],ar=all.filter(v=>/^ar/i.test(v.lang));
+r.push(["Voices the browser can see",String(all.length)]);r.push(["Arabic voices",ar.length?ar.map(v=>v.name+" ("+v.lang+")").join(", "):"None"]);
+r.push(["Opened inside a frame",window.self!==window.top?"Yes (claude.ai viewer)":"No"]);
+$("ckList").innerHTML=r.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");$("ckRes").hidden=false}
+$("ckRun").onclick=()=>{check();$("ckLog").textContent="Trying to say مرحبا …";say("مرحبا",m=>{$("ckLog").textContent=m;check()})};
+function progress(){const n=L.filter((x,i)=>mk("L"+i)).length+W.filter((x,i)=>mk("W"+i)).length;$("pN").textContent=n;$("pT").textContent=L.length+W.length;$("pBar").style.width=(n/(L.length+W.length)*100)+"%"}
+function forms(l){const f=[["Alone",l.c],["Start",l.nj?"":l.c+T],["Middle",l.nj?"":T+l.c+T],["End",T+l.c]];return f.map(([k,v])=>`<div class="${v?"":"na"}"><span class="ar">${v||l.c}</span><span>${k}</span></div>`).join("")}
+function study(){const l=L[S.li];$("study").innerHTML=`<p class="big ar" lang="ar">${l.c}</p><p class="name">${esc(l.n)} · ${esc(l.t)}<small>${esc(l.h)}</small></p><div class="forms" lang="ar">${forms(l)}</div>${l.nj?'<p class="note">This letter never joins to the letter after it, so it has no start or middle form.</p>':""}<div class="ex"><span class="ar" lang="ar">${l.w}</span><span><b>${esc(l.wt)}</b> · ${esc(l.wm)}</span></div><div class="row"><button class="btn" id="lp">Previous</button><button class="btn" id="ls">Listen</button><button class="btn pri" id="ln">Next</button></div><p class="note saynote"></p>`;$("lp").onclick=()=>{S.li=(S.li+L.length-1)%L.length;letters()};$("ln").onclick=()=>{S.li=(S.li+1)%L.length;letters()};$("ls").onclick=()=>say(l.w)}
+function board(){$("board").innerHTML=L.map((l,i)=>`<button class="tile-b${i===S.li?" on":""}${mk("L"+i)?" m":""}" data-i="${i}" aria-label="${esc(l.n)}"><span class="ar">${l.c}</span><em>${esc(l.t.split(" ")[0])}</em></button>`).join("")}
+$("board").onclick=e=>{const b=e.target.closest("[data-i]");if(b){S.li=+b.dataset.i;letters()}};
+function letters(){study();board();save()}
+const cats=["All",...new Set(W.map(w=>w.g))];
+function wset(){return W.map((w,i)=>({...w,i})).filter(w=>S.cat==="All"||w.g===S.cat)}
+function words(){const ws=wset();if(!ws.some(w=>w.i===S.wi))S.wi=ws[0].i;const w=W[S.wi],p=ws.findIndex(x=>x.i===S.wi);
+$("fc").innerHTML=`<div><span class="cat">${esc(w.g)}</span><div class="ar" lang="ar">${w.a}</div><div class="tr">${esc(w.t)}</div>${S.flip?`<div class="mean">${esc(w.e)}</div>`:'<p class="note">Tap the card to see the meaning</p>'}</div>`;
+$("fCount").innerHTML=`Card ${p+1} of ${ws.length}${mk("W"+S.wi)?" · mastered":""}<br><span class="saynote"></span>`;
+$("cats").innerHTML=cats.map(c=>`<button class="btn" data-c="${esc(c)}" aria-pressed="${c===S.cat}">${esc(c)}</button>`).join("");
+$("wlist").innerHTML=ws.map(x=>`<li><span class="dot${mk("W"+x.i)?" m":""}"></span><span><b>${esc(x.e)}</b> <span class="note">${esc(x.t)}</span></span><span class="ar" lang="ar">${x.a}</span></li>`).join("");save()}
+const step=d=>{const ws=wset(),p=ws.findIndex(x=>x.i===S.wi);S.wi=ws[(p+d+ws.length)%ws.length].i;S.flip=false;words()};
+$("fc").onclick=()=>{S.flip=!S.flip;words()};$("fc").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();S.flip=!S.flip;words()}};
+$("fPrev").onclick=()=>step(-1);$("fNext").onclick=()=>step(1);$("fSay").onclick=()=>say(W[S.wi].a);
+$("fKnow").onclick=()=>{S.m["W"+S.wi]=Math.max(2,S.m["W"+S.wi]||0);progress();step(1)};
+$("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){S.cat=b.dataset.c;S.flip=false;words()}};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pick(n,k){const w=[...Array(n).keys()].map(i=>({i,w:mk(k+i)?1:4}));let r=Math.random()*w.reduce((s,x)=>s+x.w,0);for(const x of w){r-=x.w;if(r<=0)return x.i}return 0}
+function newQ(){const lm=S.mode==="l2s",n=lm?L.length:W.length,k=lm?"L":"W",i=pick(n,k);const o=shuf([i,...shuf([...Array(n).keys()].filter(x=>x!==i)).slice(0,3)]);S.q={i,o,k,done:null};quiz()}
+function lab(k,i){return S.mode==="l2s"?`${L[i].t}  (${L[i].n})`:S.mode==="w2e"?W[i].e:W[i].a}
+function quiz(){if(!S.q)return newQ();const q=S.q,mode=S.mode;
+const pr=mode==="l2s"?`<span class="ar" lang="ar">${L[q.i].c}</span><p>Which sound does this letter make?</p>`:mode==="w2e"?`<span class="ar" lang="ar" style="font-size:clamp(48px,8vw,84px)">${W[q.i].a}</span><p>${esc(W[q.i].t)} · what does it mean?</p>`:`<span style="font-size:clamp(32px,5vw,48px);font-weight:700;display:block">${esc(W[q.i].e)}</span><p>Choose the Arabic</p>`;
+$("quiz").innerHTML=`<div class="qprompt">${pr}</div><div class="opts">${q.o.map(o=>`<button class="btn${q.done!=null&&o===q.i?" right":""}${q.done===o&&o!==q.i?" wrong":""}${mode==="e2w"?" ar":""}" data-o="${o}" ${q.done!=null?"disabled":""} ${mode==="e2w"?'lang="ar" style="font-size:26px"':""}>${esc(lab(mode,o))}</button>`).join("")}</div><div class="row" style="min-height:44px">${q.done!=null?`<p class="note" style="align-self:center">${q.done===q.i?"Correct.":"Not quite. "+esc(mode==="l2s"?L[q.i].n+" sounds "+L[q.i].h:"")}</p><button class="btn pri" id="qn">Next question</button>`:""}</div>`;
+if(q.done!=null){const b=$("qn");b.onclick=newQ;b.focus()}
+$("sC").textContent=S.c;$("sS").textContent=S.s;$("sB").textContent=S.b}
+$("quiz").onclick=e=>{const b=e.target.closest("[data-o]");if(!b||S.q.done!=null)return;const o=+b.dataset.o,q=S.q,key=q.k+q.i;q.done=o;
+if(o===q.i){S.c++;S.s++;S.b=Math.max(S.b,S.s);S.m[key]=(S.m[key]||0)+1}else{S.s=0;S.m[key]=0}
+progress();quiz();save()};
+$("qmode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;S.mode=b.dataset.m;[...$("qmode").children].forEach(x=>x.setAttribute("aria-pressed",x===b));newQ();save()};
+let armed=false;$("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="Click again to confirm";$("resetMsg").textContent="";return}armed=false;S.m={};S.c=S.s=S.b=0;$("reset").textContent="Reset all progress";$("resetMsg").textContent="Progress cleared.";progress();newQ();board();words();save()};
+function show(v){S.view=v;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));["letters","words","quiz"].forEach(x=>$("v-"+x).hidden=x!==v);if(v==="quiz")quiz();save()}
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("[data-v]");if(b)show(b.dataset.v)};
+[...$("qmode").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===S.mode));
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+letters();words();progress();show(S.view);
+window.claude?.hot?.snapshot?.(()=>{const{q,...k}=S;return k});
+}
+</script>
+</body>
+</html>
