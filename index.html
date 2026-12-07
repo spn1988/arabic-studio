@@ -17,6 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#0d1433,#eef1ff);--mute:light-dark(#4a5275,#a9b2d6);--lapis:light-dark(#1f3fa8,#2c4fc4);--lapis2:light-dark(#e8edfb,#16214d);--teal:light-dark(#0f6b62,#3fc0b0);--sun:#f2a516;--line:light-dark(#d6dcf0,#27336a);--card:light-dark(#ffffff,#111a40);--bad:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;margin:0;overflow-x:clip}
 .ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -32,6 +33,8 @@ h1 .ar{font-weight:400;margin-left:.3em;color:var(--sun)}
 .bar i{display:block;height:100%;background:var(--sun);transition:width .4s}
 nav{position:relative;max-width:1240px;margin:22px auto 0;display:flex;gap:4px}
 nav button{font:inherit;font-weight:500;border:0;background:transparent;color:#dfe6ff;padding:12px 20px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px}
+nav button{white-space:nowrap}
+@media(max-width:480px){nav button{padding:12px 12px;font-size:15px}}
 nav button:hover{color:#fff;background:rgba(255,255,255,.1)}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 main{max-width:1240px;margin:0 auto;padding-block:28px 56px}
@@ -90,6 +93,28 @@ h2{font-size:22px;margin:0;letter-spacing:-.01em}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg .btn{min-height:40px;padding:6px 14px;font-size:14px}
 .seg .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rail{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.rail{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.step{font:inherit;min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;gap:0;padding:6px 4px;position:relative}
+.step .num{font-size:13px;color:var(--mute)}
+.step .ar{font-size:clamp(18px,4.4vw,26px);line-height:1.2;white-space:nowrap;word-spacing:-.1em}
+.step.on{background:var(--lapis);border-color:var(--lapis);color:#fff}.step.on .num{color:#dfe6ff}
+.step.done::after{content:"✓";position:absolute;top:4px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--sun);color:#0d1433;font-size:12px;font-weight:700;line-height:18px}
+.step:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.fam{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px;direction:rtl}
+@media(max-width:480px){.fam .g{font-size:64px}.fam .pf{font-size:22px}.fam b{font-size:15px}.fam .d,.fam .w{font-size:13px}}
+.fam>div{background:var(--lapis2);border-radius:14px;padding:12px 8px;text-align:center;direction:ltr}
+.fam .g{font-size:clamp(72px,9vw,104px);line-height:1.25;color:var(--lapis);display:block}
+.fam b{display:block;font-size:16px}
+.fam .d{display:block;font-size:14px;color:var(--teal);font-weight:500;margin-top:2px}
+.fam .pf{display:block;font-size:26px;margin-top:6px;letter-spacing:.1em}
+.fam .w{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.fam .w .ar{font-size:22px;color:var(--ink)}
+.tip{margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--sun);background:var(--lapis2);border-radius:0 10px 10px 0;font-size:15px}
+.pips{display:flex;gap:6px;justify-content:center}
+.pips i{width:28px;height:8px;border-radius:4px;background:var(--line)}
+.pips i.f{background:var(--sun)}
+.formlab{display:inline-block;font-size:13px;padding:2px 10px;border-radius:20px;background:var(--lapis2);color:var(--mute);margin-top:4px}
 .ck{margin-top:32px}
 .ck dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:14px 0 0;font-size:15px}
 .ck dt{color:var(--mute)}.ck dd{margin:0;overflow-wrap:anywhere}
@@ -108,6 +133,7 @@ h2{font-size:22px;margin:0;letter-spacing:-.01em}
   </div>
   <nav role="tablist">
     <button role="tab" id="t-letters" aria-selected="true" data-v="letters">Letters</button>
+    <button role="tab" id="t-pairs" aria-selected="false" data-v="pairs">Look-alikes</button>
     <button role="tab" id="t-words" aria-selected="false" data-v="words">Words</button>
     <button role="tab" id="t-quiz" aria-selected="false" data-v="quiz">Quiz</button>
   </nav>
@@ -119,6 +145,15 @@ h2{font-size:22px;margin:0;letter-spacing:-.01em}
     <div>
       <div class="bh"><h2>The alphabet</h2><p class="note">Reads right to left. Gold dot = mastered in the quiz.</p></div>
       <div class="board" id="board"></div>
+    </div>
+  </section>
+
+  <section id="v-pairs" hidden>
+    <div class="bh"><h2>Nine families that differ only by their dots</h2><p class="note" id="railNote"></p></div>
+    <div class="rail" id="rail"></div>
+    <div class="two" style="margin-top:20px">
+      <div class="card" id="cmp"></div>
+      <div class="card q" id="drill"></div>
     </div>
   </section>
 
@@ -168,9 +203,10 @@ const L=[["ا","Alif","ā / a","like 'a' in father","أسد","asad","lion",1],["
 const W=[["مرحبا","marḥaban","hello","Greetings"],["السلام عليكم","as-salāmu ʿalaykum","peace be upon you","Greetings"],["صباح الخير","ṣabāḥ al-khayr","good morning","Greetings"],["مساء الخير","masā’ al-khayr","good evening","Greetings"],["كيف حالك؟","kayfa ḥāluk?","how are you?","Greetings"],["مع السلامة","maʿa as-salāma","goodbye","Greetings"],["شكرا","shukran","thank you","Polite"],["عفوا","ʿafwan","you're welcome","Polite"],["من فضلك","min faḍlik","please","Polite"],["نعم","naʿam","yes","Polite"],["لا","lā","no","Polite"],["إن شاء الله","in shā’ Allāh","God willing","Polite"],["واحد","wāḥid","one","Numbers"],["اثنان","ithnān","two","Numbers"],["ثلاثة","thalātha","three","Numbers"],["أربعة","arbaʿa","four","Numbers"],["خمسة","khamsa","five","Numbers"],["قهوة","qahwa","coffee","Things"],["شاي","shāy","tea","Things"],["بيت","bayt","house","Things"],["كتاب","kitāb","book","Things"],["كبير","kabīr","big","Describing"],["صغير","ṣaghīr","small","Describing"],["جميل","jamīl","beautiful","Describing"]].map(a=>({a:a[0],t:a[1],e:a[2],g:a[3]}));
 const T="ـ",$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let S={view:"letters",li:1,wi:0,flip:false,cat:"All",mode:"l2s",m:{},c:0,s:0,b:0,q:null};
-try{const v=JSON.parse(localStorage.getItem("arabic-studio")||"null");if(v)Object.assign(S,v,{q:null})}catch(e){}
-const save=()=>{try{const{q,...k}=S;localStorage.setItem("arabic-studio",JSON.stringify(k))}catch(e){}};
+let S={view:"letters",li:1,wi:0,flip:false,cat:"All",mode:"l2s",m:{},c:0,s:0,b:0,q:null,fs:0,fd:{},fr:{},fq:null};
+try{const v=JSON.parse(localStorage.getItem("arabic-studio")||"null");if(v)Object.assign(S,v,{q:null,fq:null})}catch(e){}
+const keep=()=>{const{q,fq,...k}=S;return k};
+const save=()=>{try{localStorage.setItem("arabic-studio",JSON.stringify(keep()))}catch(e){}};
 const mk=(k)=>(S.m[k]||0)>=2;
 const arVoice=()=>{try{return speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))}catch(e){return null}};
 function say(txt,log){const out=m=>{if(log)log(m)};try{const s=window.speechSynthesis;if(!s){out("This browser has no speech support.");return note("This browser has no speech support.")}
@@ -218,12 +254,39 @@ if(o===q.i){S.c++;S.s++;S.b=Math.max(S.b,S.s);S.m[key]=(S.m[key]||0)+1}else{S.s=
 progress();quiz();save()};
 $("qmode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;S.mode=b.dataset.m;[...$("qmode").children].forEach(x=>x.setAttribute("aria-pressed",x===b));newQ();save()};
 let armed=false;$("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="Click again to confirm";$("resetMsg").textContent="";return}armed=false;S.m={};S.c=S.s=S.b=0;$("reset").textContent="Reset all progress";$("resetMsg").textContent="Progress cleared.";progress();newQ();board();words();save()};
-function show(v){S.view=v;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));["letters","words","quiz"].forEach(x=>$("v-"+x).hidden=x!==v);if(v==="quiz")quiz();save()}
+const F=[
+ {c:"بتث",n:"Bā’ family",d:["1 dot below","2 dots above","3 dots above"],x:"ن and ي take this same tooth shape at the start or middle of a word: نـ has 1 dot above, يـ has 2 dots below."},
+ {c:"جحخ",n:"Jīm family",d:["1 dot inside","no dot","1 dot above"],x:"Read the dot from top to bottom: above is kh, none is ḥ, inside is j."},
+ {c:"دذ",n:"Dāl family",d:["no dot","1 dot above"],x:"Dāl sits on the line like a bent elbow. Don't confuse it with ر, which dips below the line."},
+ {c:"رز",n:"Rā’ family",d:["no dot","1 dot above"],x:"Both curve down below the line, unlike د and ذ, which stay on it."},
+ {c:"سش",n:"Sīn family",d:["no dots","3 dots above"],x:"Three teeth for both. The three dots of ش sit above the teeth, like the three dots of ث."},
+ {c:"صض",n:"Ṣād family",d:["no dot","1 dot above"],x:"The closed loop marks a heavy, deep sound. The dot turns ṣ into ḍ."},
+ {c:"طظ",n:"Ṭā’ family",d:["no dot","1 dot above"],x:"A loop with a tall upright stroke. Again the dot changes ṭ to ẓ."},
+ {c:"عغ",n:"ʿAyn family",d:["no dot","1 dot above"],x:"The open hook shape is the same in every position; only the dot differs."},
+ {c:"فق",n:"Fā’ family",d:["1 dot above","2 dots above"],x:"At the end of a word, ق also has a deeper, rounder tail than ف."}];
+const LI=ch=>L.findIndex(l=>l.c===ch);
+const fforms=l=>l.nj?[["alone",l.c],["end of a word",T+l.c]]:[["alone",l.c],["start of a word",l.c+T],["middle of a word",T+l.c+T],["end of a word",T+l.c]];
+const NEED=5;
+function rail(){const done=Object.keys(S.fd).filter(k=>S.fd[k]&&k<9).length;$("railNote").textContent=done+" of 9 families done. Get "+NEED+" right in a row to finish a step.";
+$("rail").innerHTML=F.map((f,i)=>`<button class="step${i===S.fs?" on":""}${S.fd[i]?" done":""}" data-s="${i}" aria-label="Step ${i+1}: ${esc(f.n)}"><span class="num">Step ${i+1}</span><span class="ar" lang="ar">${[...f.c].join(" ")}</span></button>`).join("")+`<button class="step${S.fs===9?" on":""}${S.fd[9]?" done":""}" data-s="9"><span class="num">Review</span><span style="font-weight:700">Mixed</span></button>`}
+function cmp(){if(S.fs===9){$("cmp").innerHTML=`<h2>Mixed review</h2><p>Letters come from all nine families, in any position in a word. You choose between the letter and its look-alikes only, so the dots are what you have to read.</p><div class="fam" style="--n:3">${F.map(f=>`<div><span class="ar" lang="ar" style="font-size:34px">${[...f.c].join(" ")}</span><span class="w">${esc(f.n)}</span></div>`).join("")}</div>`;return}
+const f=F[S.fs];$("cmp").innerHTML=`<h2>Step ${S.fs+1}: ${esc(f.n)}</h2><p class="note" style="margin:4px 0 14px">Same body, different dots. Right to left, as you'd read them.</p><div class="fam" style="--n:${f.c.length}">${[...f.c].map((ch,j)=>{const l=L[LI(ch)];return `<div><span class="g ar" lang="ar">${ch}</span><b>${esc(l.n)} · ${esc(l.t)}</b><span class="d">${esc(f.d[j])}</span><span class="pf ar" lang="ar">${fforms(l).slice(1).map(x=>x[1]).reverse().join(" ")}</span><span class="w"><span class="ar" lang="ar">${l.w}</span> ${esc(l.wt)}, ${esc(l.wm)}</span></div>`}).join("")}</div><p class="tip">${esc(f.x)}</p>`}
+function newF(){const fi=S.fs===9?Math.floor(Math.random()*9):S.fs,f=F[fi],ids=[...f.c].map(LI);let i;do{i=ids[Math.floor(Math.random()*ids.length)]}while(S.fq&&ids.length>1&&i===S.fq.i&&Math.random()<.7);
+const fs=fforms(L[i]),fm=fs[Math.floor(Math.random()*fs.length)];S.fq={i,fi,fm,o:shuf(ids.slice()),done:null};drill()}
+function drill(){if(!S.fq)return newF();const q=S.fq,run=S.fr[S.fs]||0,l=L[q.i];
+$("drill").innerHTML=`<div class="pips" aria-label="${run} of ${NEED} in a row">${Array.from({length:NEED},(_,k)=>`<i class="${k<run?"f":""}"></i>`).join("")}</div><div class="qprompt"><span class="ar" lang="ar">${q.fm[1]}</span><span class="formlab">${esc(q.fm[0])}</span><p style="margin-top:8px">Which letter is this?</p></div><div class="opts">${q.o.map(o=>`<button class="btn${q.done!=null&&o===q.i?" right":""}${q.done===o&&o!==q.i?" wrong":""}" data-fo="${o}" ${q.done!=null?"disabled":""}>${esc(L[o].n)} · ${esc(L[o].t)}</button>`).join("")}</div><div class="row" style="min-height:44px">${q.done!=null?`<p class="note" style="align-self:center">${q.done===q.i?(run>=NEED&&S.fd[S.fs]&&q.fin?"Step complete. Nicely done.":"Correct."):"It's "+esc(l.n)+": "+esc(F[q.fi].d[[...F[q.fi].c].indexOf(l.c)])+"."}</p>${q.fin&&S.fs<9?`<button class="btn ok" id="fnext">Next step</button>`:""}<button class="btn pri" id="fq">Next letter</button>`:""}</div>`;
+if(q.done!=null){$("fq").onclick=newF;$("fq").focus();const n=$("fnext");if(n)n.onclick=()=>{S.fs++;S.fq=null;pairs()}}}
+$("drill").onclick=e=>{const b=e.target.closest("[data-fo]");if(!b||S.fq.done!=null)return;const o=+b.dataset.fo,q=S.fq,k="L"+q.i;q.done=o;
+if(o===q.i){S.fr[S.fs]=(S.fr[S.fs]||0)+1;S.m[k]=(S.m[k]||0)+1;if(S.fr[S.fs]>=NEED&&!S.fd[S.fs]){S.fd[S.fs]=true;q.fin=true}}else{S.fr[S.fs]=0;S.m[k]=0}
+progress();rail();drill();board();save()};
+$("rail").onclick=e=>{const b=e.target.closest("[data-s]");if(b){S.fs=+b.dataset.s;S.fq=null;pairs()}};
+function pairs(){rail();cmp();drill();save()}
+function show(v){S.view=v;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));["letters","pairs","words","quiz"].forEach(x=>$("v-"+x).hidden=x!==v);if(v==="quiz")quiz();if(v==="pairs")pairs();save()}
 document.querySelector("nav").onclick=e=>{const b=e.target.closest("[data-v]");if(b)show(b.dataset.v)};
 [...$("qmode").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===S.mode));
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 letters();words();progress();show(S.view);
-window.claude?.hot?.snapshot?.(()=>{const{q,...k}=S;return k});
+window.claude?.hot?.snapshot?.(keep);
 }
 </script>
 </body>
