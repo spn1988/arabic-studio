@@ -12,3 +12,14 @@ Listen in the course first; come here afterwards to see the shapes behind the so
 
 Everything is in `index.html`. Progress is saved in your browser only.
 Audio uses your device's built-in Arabic voice (Settings → Accessibility → Spoken Content on iPhone).
+
+## Deutsch B1 (`german/`)
+
+A separate app for a Spanish speaker working from a rusty A1 to the Goethe/telc B1 exam. All explanations are in Spanish.
+
+- **Hoy**: a 5–10 minute daily session. Words come back on a spaced schedule (1, 2, 4, 7, 14, 30 days); answers move from recognising a word, to choosing it, to der/die/das and typing it. One short grammar point at a time, and every few days a short exam-style reading (richtig/falsch and multiple choice). A first-run placement quiz skips A1 topics he still knows.
+- **Palabras**: 367 words in 18 exam topics (A1 refresh, A2, B1) with article, plural or Perfekt, an example sentence and notes on false friends and gender traps for Spanish speakers.
+- **Gramática**: 22 topics from verb endings to the passive, each with a Spanish explanation and practice.
+- **Lectura**: 11 exam-style texts: messages, notices, ads, forum posts and official letters.
+
+Content lives in `german/data.js`; the app is `german/index.html`. Progress is saved in the browser only, with a copy/restore button.
