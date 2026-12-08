@@ -8,43 +8,65 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: calm, focused study
-   IDEA a zellige-tiled study desk: lapis tiles, saffron for what you've mastered
-   PICTURE the large study card with the letter in calligraphic naskh and its four joined forms
-   COLOUR white ground, lapis #1f3fa8 dominant, deep teal #0f6b62 support, saffron #f2a516 accent
+/* VOICE everyday: calm, warm study companion for an audio-first learner
+   IDEA Cairo itself: blue enamel street signs, a metro line of sounds, a skyline over the tabs
+   PICTURE Today's practice card and the Cairo sign you can read next; Sounds is a metro map from lips to throat
+   COLOUR white ground, lapis #1f3fa8 (Cairo sign blue) dominant, Nile teal support, saffron accent
    TYPE Amiri for Arabic, Readex Pro for Latin
-   LAYOUT laptop: lapis header band with tabs, card left + tile board right; phone: card, then board */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#0d1433,#eef1ff);--mute:light-dark(#4a5275,#a9b2d6);--lapis:light-dark(#1f3fa8,#2c4fc4);--lapis2:light-dark(#e8edfb,#16214d);--teal:light-dark(#0f6b62,#3fc0b0);--sun:#f2a516;--line:light-dark(#d6dcf0,#27336a);--card:light-dark(#ffffff,#111a40);--bad:light-dark(#b3261e,#ff8a80)}
+   LAYOUT laptop: header band with skyline and tabs, then two columns per tab; phone: one column, tabs scroll */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#0d1433,#eef1ff);--mute:light-dark(#4a5275,#a9b2d6);--lapis:light-dark(#1f3fa8,#2c4fc4);--lapis2:light-dark(#e8edfb,#16214d);--teal:light-dark(#0f6b62,#3fc0b0);--sun:#f2a516;--line:light-dark(#d6dcf0,#27336a);--card:light-dark(#ffffff,#111a40);--bad:light-dark(#b3261e,#ff8a80);--sign:#1b4aa6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;margin:0;overflow-x:clip}
 .ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-header{background:var(--lapis);color:#fff;position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:0}
-header svg.tile{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+header{background:var(--lapis);color:#fff;position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+header svg{position:absolute;pointer-events:none}
+header .tile{inset:0;width:100%;height:100%;opacity:.12}
+header .sky{left:0;right:0;bottom:0;width:100%;height:84px}
 .hrow{position:relative;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
 h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
 h1 .ar{font-weight:400;margin-left:.3em;color:var(--sun)}
-.sub{margin:6px 0 0;color:#dfe6ff;font-size:16px}
+.sub{margin:6px 0 0;color:#dfe6ff}
 .prog{display:flex;align-items:center;gap:12px;font-size:14px;color:#dfe6ff}
 .prog b{font-size:28px;color:#fff;font-variant-numeric:tabular-nums}
 .bar{width:160px;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--sun);transition:width .4s}
-nav{position:relative;max-width:1240px;margin:22px auto 0;display:flex;gap:4px}
-nav button{font:inherit;font-weight:500;border:0;background:transparent;color:#dfe6ff;padding:12px 20px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px}
-nav button{white-space:nowrap}
-@media(max-width:480px){nav button{padding:12px 12px;font-size:15px}}
-nav button:hover{color:#fff;background:rgba(255,255,255,.1)}
+nav{position:relative;max-width:1240px;margin:26px auto 0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;font:inherit;font-weight:500;border:0;background:transparent;color:#fff;padding:12px 18px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px;white-space:nowrap}
+nav button:hover{background:rgba(255,255,255,.12)}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+@media(max-width:480px){nav button{padding:12px 12px;font-size:15px}}
 main{max-width:1240px;margin:0 auto;padding-block:28px 56px}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.two.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){.two,.two.even{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;position:relative}
+h2{font-size:22px;margin:0;letter-spacing:-.01em;line-height:1.25}
+h3{font-size:17px;margin:0}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.note{font-size:13px;color:var(--mute);margin:0}
+.lede{font-size:17px;max-width:62ch;margin:0 0 22px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:500;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--lapis)}
+.btn.pri{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.btn.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:focus-visible,nav button:focus-visible,.tile-b:focus-visible,.step:focus-visible,.chip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg .btn{min-height:40px;padding:6px 14px;font-size:14px}
+.seg .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.picture{margin:14px 0 0;padding:12px 16px;border-left:4px solid var(--sun);background:var(--lapis2);border-radius:0 12px 12px 0;text-align:left}
+.picture b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.cairo{margin:10px 0 0;padding:12px 16px;border-left:4px solid var(--sign);background:var(--lapis2);border-radius:0 12px 12px 0;text-align:left}
+.cairo b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+/* study card */
 .study{display:grid;gap:14px;text-align:center}
 .big{font-size:clamp(120px,18vw,200px);line-height:1.1;color:var(--lapis);margin:0}
 .name{font-size:24px;font-weight:700;margin:0}
-.name small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
 .forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;direction:rtl}
 .forms div{background:var(--lapis2);border-radius:12px;padding:8px 4px}
 .forms .ar{font-size:40px;line-height:1.4;display:block}
@@ -52,13 +74,6 @@ main{max-width:1240px;margin:0 auto;padding-block:28px 56px}
 .forms .na .ar{opacity:.25}
 .ex{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
 .ex .ar{font-size:36px}
-.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{font:inherit;font-weight:500;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.btn:hover{border-color:var(--lapis)}
-.btn.pri{background:var(--lapis);border-color:var(--lapis);color:#fff}
-.btn.ok{background:var(--teal);border-color:var(--teal);color:#fff}
-.btn:focus-visible,nav button:focus-visible,.tile-b:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.note{font-size:13px;color:var(--mute);margin:0}
 .board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;direction:rtl}
 @media(max-width:420px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tile-b{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;position:relative;padding:0;font:inherit}
@@ -66,43 +81,80 @@ main{max-width:1240px;margin:0 auto;padding-block:28px 56px}
 .tile-b em{position:absolute;bottom:3px;left:0;right:0;font-style:normal;font-size:13px;color:var(--mute);direction:ltr}
 .tile-b.on{background:var(--lapis);border-color:var(--lapis);color:#fff}.tile-b.on em{color:#dfe6ff}
 .tile-b.m::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--sun)}
-.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
-h2{font-size:22px;margin:0;letter-spacing:-.01em}
-.fc{min-height:360px;display:grid;place-items:center;text-align:center;gap:10px;cursor:pointer;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--lapis),var(--teal)) border-box;border:3px solid transparent}
-.fc .ar{font-size:clamp(48px,8vw,84px);line-height:1.3;color:var(--lapis)}
-.tr{font-size:20px;color:var(--teal);font-weight:500}
-.mean{font-size:26px;font-weight:700}
-.cat{font-size:13px;color:var(--mute)}
-.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--lapis2)}
-.list .ar{font-size:24px}
-.list .dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.list .dot.m{background:var(--sun)}
-.q{display:grid;gap:18px}
-.qprompt{text-align:center;padding:12px 0}
-.qprompt .ar{font-size:clamp(80px,14vw,150px);line-height:1.2;color:var(--lapis);display:block}
+/* questions */
+.q{display:grid;gap:16px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pips{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.pips i{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.pips i.f{background:var(--sun)}.pips i.x{background:var(--bad)}
+.qprompt{text-align:center;padding:6px 0}
+.qprompt>.ar{font-size:clamp(80px,14vw,140px);line-height:1.2;color:var(--lapis);display:block}
 .qprompt p{margin:0;color:var(--mute)}
+.qprompt .pic{font-size:20px;color:var(--ink);font-weight:500;margin:10px auto 12px;max-width:30ch;line-height:1.4}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opts .btn{font-size:18px;min-height:56px}
+.opts .btn.g{font-family:Amiri,serif;font-size:34px;line-height:1;padding:6px}
 .opts .btn.right{background:var(--teal);border-color:var(--teal);color:#fff}
 .opts .btn.wrong{border-color:var(--bad);color:var(--bad)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
-.stats div{background:var(--lapis2);border-radius:12px;padding:12px 6px}
-.stats b{display:block;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.2}
-.stats span{font-size:13px;color:var(--mute)}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg .btn{min-height:40px;padding:6px 14px;font-size:14px}
-.seg .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fb{text-align:center;margin:0;min-height:1.5em}
+.formlab{display:inline-block;font-size:13px;padding:2px 10px;border-radius:20px;background:var(--lapis2);color:var(--mute);margin-top:4px}
+.done{text-align:center;display:grid;gap:12px;padding:12px 0}
+.done .num{font-size:72px;font-weight:700;line-height:1;color:var(--lapis);font-variant-numeric:tabular-nums}
+/* Cairo signs */
+.sign{background:var(--sign);color:#fff;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 2px var(--sign);padding:14px 18px 12px;text-align:center;position:relative}
+.sign::before,.sign::after{content:"";position:absolute;top:10px;width:8px;height:8px;border-radius:50%;background:#c9d4f2}
+.sign::before{left:10px}.sign::after{right:10px}
+.sign .ar{display:block;font-size:clamp(40px,7vw,64px);line-height:1.35;font-weight:700}
+.sign .en{display:block;font-size:15px;letter-spacing:.02em;color:#dfe6ff;min-height:1.4em}
+.sign.mini{padding:8px 10px 6px;border-width:2px}
+.sign.mini::before,.sign.mini::after{display:none}
+.sign.mini .ar{font-size:28px;line-height:1.4}
+.sign.mini .en{font-size:13px}
+.sign.lock{background:var(--lapis2);color:var(--ink);box-shadow:0 0 0 2px var(--line);border-color:var(--card)}
+.sign.lock .en{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:rtl;margin-top:16px}
+.chip{font:inherit;min-width:52px;min-height:56px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:4px 6px;line-height:1.1}
+.chip .ar{font-size:28px}
+.chip small{font-size:13px;color:var(--mute);direction:ltr}
+.chip.new{border:2px solid var(--sun)}
+.chip.sp{border:0;background:none;min-width:14px;cursor:default}
+.chip.on{background:var(--lapis);border-color:var(--lapis);color:#fff}.chip.on small{color:#dfe6ff}
+.chipinfo{text-align:center;margin:10px 0 0;min-height:3em}
+.reveal{text-align:center;margin-top:14px}
+.reveal .tr{font-size:22px;color:var(--teal);font-weight:500;display:block}
+.reveal .mean{font-size:20px;font-weight:700;display:block}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.signs button{all:unset;cursor:pointer;display:block}
+.signs button:focus-visible .sign{outline:3px solid var(--sun);outline-offset:3px}
+.need{font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+.need .ar{font-size:18px;color:var(--ink)}
+/* metro */
+.metro{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin-top:8px}
+.st{position:relative;padding:40px 6px 0;text-align:center}
+.st::before{content:"";position:absolute;top:13px;left:0;right:0;height:6px;background:var(--lapis)}
+.st:first-child::before{left:50%}.st:last-child::before{right:50%}
+.st.heavy::before{background:var(--teal)}
+.st::after{content:"";position:absolute;top:6px;left:calc(50% - 10px);width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--lapis)}
+.st.heavy::after{border-color:var(--teal)}
+.st h3{font-size:15px;line-height:1.2}
+.st p{font-size:13px;color:var(--mute);margin:4px 0 8px;line-height:1.35}
+.st .ls{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;direction:rtl}
+.st .chip{min-width:44px;min-height:48px}
+.mends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:820px){.metro{grid-template-columns:minmax(0,1fr)}.st{padding:0 0 18px 48px;text-align:left}.st::before{top:0;bottom:0;left:15px;right:auto;width:6px;height:auto}.st:first-child::before{left:15px;top:14px}.st:last-child::before{right:auto;bottom:auto;height:14px}.st::after{top:4px;left:8px}.st .ls{justify-content:flex-end}.mends{display:none}}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pair{background:var(--lapis2);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
+.pair .ar{font-size:30px;line-height:1.2;white-space:nowrap}
+.pair p{margin:0;font-size:14px}
+/* look-alikes */
 .rail{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
 @media(max-width:900px){.rail{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.step{font:inherit;min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;gap:0;padding:6px 4px;position:relative}
+.step{font:inherit;min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:6px 4px;position:relative}
 .step .num{font-size:13px;color:var(--mute)}
 .step .ar{font-size:clamp(18px,4.4vw,26px);line-height:1.2;white-space:nowrap;word-spacing:-.1em}
 .step.on{background:var(--lapis);border-color:var(--lapis);color:#fff}.step.on .num{color:#dfe6ff}
 .step.done::after{content:"✓";position:absolute;top:4px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--sun);color:#0d1433;font-size:12px;font-weight:700;line-height:18px}
-.step:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .fam{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px;direction:rtl}
-@media(max-width:480px){.fam .g{font-size:64px}.fam .pf{font-size:22px}.fam b{font-size:15px}.fam .d,.fam .w{font-size:13px}}
 .fam>div{background:var(--lapis2);border-radius:14px;padding:12px 8px;text-align:center;direction:ltr}
 .fam .g{font-size:clamp(72px,9vw,104px);line-height:1.25;color:var(--lapis);display:block}
 .fam b{display:block;font-size:16px}
@@ -110,41 +162,93 @@ h2{font-size:22px;margin:0;letter-spacing:-.01em}
 .fam .pf{display:block;font-size:26px;margin-top:6px;letter-spacing:.1em}
 .fam .w{display:block;font-size:14px;color:var(--mute);margin-top:4px}
 .fam .w .ar{font-size:22px;color:var(--ink)}
-.tip{margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--sun);background:var(--lapis2);border-radius:0 10px 10px 0;font-size:15px}
-.pips{display:flex;gap:6px;justify-content:center}
-.pips i{width:28px;height:8px;border-radius:4px;background:var(--line)}
-.pips i.f{background:var(--sun)}
-.formlab{display:inline-block;font-size:13px;padding:2px 10px;border-radius:20px;background:var(--lapis2);color:var(--mute);margin-top:4px}
-.ck{margin-top:32px}
+@media(max-width:480px){.fam .g{font-size:64px}.fam .pf{font-size:22px}.fam b{font-size:15px}.fam .d,.fam .w{font-size:13px}}
+/* phrases */
+.fc{min-height:340px;display:grid;place-items:center;text-align:center;cursor:pointer;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--lapis),var(--teal)) border-box;border:3px solid transparent}
+.fc .ar{font-size:clamp(48px,8vw,84px);line-height:1.3;color:var(--lapis);display:block}
+.fc .tr{font-size:20px;color:var(--teal);font-weight:500}
+.fc .mean{font-size:26px;font-weight:700}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--lapis2)}
+.list .ar{font-size:24px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot.m{background:var(--sun)}
+/* today side */
+.big2{font-size:56px;font-weight:700;line-height:1;color:var(--lapis);font-variant-numeric:tabular-nums}
+.big2 small{font-size:20px;color:var(--mute);font-weight:500}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px;max-width:260px}
+.days i{aspect-ratio:1;border-radius:5px;background:var(--lapis2);border:1px solid var(--line)}
+.days i.f{background:var(--teal);border-color:var(--teal)}
+.days i.t{outline:2px solid var(--sun);outline-offset:1px}
+.next{display:grid;gap:8px;margin-top:10px}
+.next .btn{text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.next .btn span{color:var(--mute);font-size:14px}
 .ck dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:14px 0 0;font-size:15px}
 .ck dt{color:var(--mute)}.ck dd{margin:0;overflow-wrap:anywhere}
 .ckLog{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--lapis2);font-weight:500}
-@media(max-width:480px){.ck dl{grid-template-columns:minmax(0,1fr)}.ck dd{margin-bottom:6px}}
+@media(max-width:480px){.ck dl{grid-template-columns:minmax(0,1fr)}.ck dd{margin-bottom:6px}.card{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <header class="pad">
-  <svg class="tile" aria-hidden="true"><defs><pattern id="z" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="2"><rect x="17" y="17" width="30" height="30"/><rect x="17" y="17" width="30" height="30" transform="rotate(45 32 32)"/><circle cx="0" cy="0" r="10"/><circle cx="64" cy="0" r="10"/><circle cx="0" cy="64" r="10"/><circle cx="64" cy="64" r="10"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#z)"/></svg>
+  <svg class="tile" aria-hidden="true"><defs><pattern id="z" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="2"><rect x="17" y="17" width="30" height="30"/><rect x="17" y="17" width="30" height="30" transform="rotate(45 32 32)"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#z)"/></svg>
+  <svg class="sky" id="sky" viewBox="0 0 1200 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <div class="hrow">
-    <div><h1>Learn Arabic <span class="ar">تعلّم</span></h1><p class="sub">The 28 letters, everyday words, and a quiz to lock them in.</p></div>
-    <div class="prog"><div><b id="pN">0</b> / <span id="pT">52</span> mastered</div><div class="bar"><i id="pBar" style="width:0"></i></div></div>
+    <div><h1>Learn Arabic <span class="ar">تعلّم</span></h1><p class="sub">Letters, sounds and the signs of Cairo.</p></div>
+    <div class="prog"><div><b id="pN">0</b> / <span id="pT">0</span> mastered</div><div class="bar"><i id="pBar" style="width:0"></i></div></div>
   </div>
   <nav role="tablist">
-    <button role="tab" id="t-letters" aria-selected="true" data-v="letters">Letters</button>
-    <button role="tab" id="t-pairs" aria-selected="false" data-v="pairs">Look-alikes</button>
-    <button role="tab" id="t-words" aria-selected="false" data-v="words">Words</button>
-    <button role="tab" id="t-quiz" aria-selected="false" data-v="quiz">Quiz</button>
+    <button role="tab" aria-selected="true" data-v="today">Today</button>
+    <button role="tab" aria-selected="false" data-v="letters">Letters</button>
+    <button role="tab" aria-selected="false" data-v="sounds">Sounds</button>
+    <button role="tab" aria-selected="false" data-v="pairs">Look-alikes</button>
+    <button role="tab" aria-selected="false" data-v="cairo">Cairo</button>
+    <button role="tab" aria-selected="false" data-v="phrases">Phrases</button>
   </nav>
 </header>
 
 <main class="pad">
-  <section id="v-letters" class="two">
+  <section id="v-today">
+    <p class="lede">Listen in your course first. Come here afterwards to see the shapes behind the sounds. There's nothing to write down: the order is already laid out for you, and what you practise comes back just before you'd forget it.</p>
+    <div class="two">
+      <div class="card q" id="sess"></div>
+      <div class="stack">
+        <div class="card" id="cairoNow"></div>
+        <div class="card"><h3>Your path</h3><div class="next" id="path"></div></div>
+        <div class="card"><h3>Days practised</h3><p class="note" id="daysNote"></p><div class="days" id="days"></div></div>
+      </div>
+    </div>
+    <div class="two even" style="margin-top:28px">
+      <section class="card ck">
+        <div class="bh"><h2>Sound check</h2><button class="btn pri" id="ckRun">Run sound check</button></div>
+        <p class="note">Says مرحبا and shows what your browser reports. On iPhone, make sure the silent switch is off and the volume is up.</p>
+        <div id="ckRes" hidden><dl id="ckList"></dl><p id="ckLog" class="ckLog"></p></div>
+      </section>
+      <section class="card">
+        <h2>Start over</h2>
+        <p class="note" style="margin:6px 0 14px">Clears your levels, practice days and finished steps on this device.</p>
+        <div class="row" style="justify-content:flex-start"><button class="btn" id="reset">Reset all progress</button><span class="note" id="resetMsg"></span></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="v-letters" class="two" hidden>
     <div class="card study" id="study"></div>
     <div>
-      <div class="bh"><h2>The alphabet</h2><p class="note">Reads right to left. Gold dot = mastered in the quiz.</p></div>
+      <div class="bh"><h2>The alphabet</h2><p class="note">Reads right to left. Gold dot = mastered.</p></div>
       <div class="board" id="board"></div>
+    </div>
+  </section>
+
+  <section id="v-sounds" hidden>
+    <div class="bh"><h2>The sound line: from your lips to your throat</h2><p class="note">Tap a letter to see its sound picture.</p></div>
+    <div class="metro" id="metro"></div>
+    <div class="mends"><span>← front of the mouth</span><span>deep in the throat →</span></div>
+    <div class="two" style="margin-top:24px">
+      <div class="card" id="sndCard"></div>
+      <div><div class="bh"><h2>Sounds to feel side by side</h2></div><div class="pairs" id="pairs"></div></div>
     </div>
   </section>
 
@@ -157,7 +261,27 @@ h2{font-size:22px;margin:0;letter-spacing:-.01em}
     </div>
   </section>
 
-  <section id="v-words" class="two" hidden>
+  <section id="v-cairo" class="two" hidden>
+    <div class="card">
+      <div id="signBig"></div>
+      <div class="chips" id="chips"></div>
+      <p class="chipinfo note" id="chipInfo">Tap the letters, right to left, and sound the word out before you reveal it.</p>
+      <div class="reveal" id="reveal"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="cPrev">Previous</button>
+        <button class="btn" id="cSay">Listen</button>
+        <button class="btn pri" id="cRev">Reveal</button>
+        <button class="btn" id="cNext">Next</button>
+      </div>
+      <p class="note saynote" style="text-align:center;margin-top:8px"></p>
+    </div>
+    <div>
+      <div class="bh"><h2 id="signsHead">Signs of Cairo</h2><div class="seg" id="kinds"></div></div>
+      <div class="signs" id="signs"></div>
+    </div>
+  </section>
+
+  <section id="v-phrases" class="two" hidden>
     <div>
       <div class="card fc" id="fc" tabindex="0" role="button" aria-label="Flip card"></div>
       <div class="row" style="margin-top:14px">
@@ -169,123 +293,241 @@ h2{font-size:22px;margin:0;letter-spacing:-.01em}
       <p class="note" style="text-align:center;margin-top:10px" id="fCount"></p>
     </div>
     <div>
-      <div class="bh"><h2>Word list</h2><div class="seg" id="cats"></div></div>
-      <ul class="list" id="wlist"></ul>
+      <div class="bh"><h2>Cairo phrases</h2><div class="seg" id="cats"></div></div>
+      <p class="note" style="margin:-4px 0 12px">Egyptian Arabic, as spoken in Cairo and in your course.</p>
+      <ul class="list" id="plist"></ul>
     </div>
-  </section>
-
-  <section id="v-quiz" class="two" hidden>
-    <div class="card q" id="quiz"></div>
-    <div style="display:grid;gap:16px">
-      <div class="stats"><div><b id="sC">0</b><span>Correct</span></div><div><b id="sS">0</b><span>Streak</span></div><div><b id="sB">0</b><span>Best streak</span></div></div>
-      <div class="card"><h2 style="margin-bottom:8px">Quiz mode</h2>
-        <div class="seg" id="qmode">
-          <button class="btn" data-m="l2s" aria-pressed="true">Letter → sound</button>
-          <button class="btn" data-m="w2e" aria-pressed="false">Arabic → English</button>
-          <button class="btn" data-m="e2w" aria-pressed="false">English → Arabic</button>
-        </div>
-        <p class="note" style="margin-top:12px">Answer an item right twice in a row to master it. A miss resets it.</p>
-        <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn" id="reset">Reset all progress</button><span class="note" id="resetMsg" style="align-self:center"></span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="card ck" id="soundcheck">
-    <div class="bh"><h2>Sound check</h2><button class="btn pri" id="ckRun">Run sound check</button></div>
-    <p class="note">Says مرحبا and shows what your browser reports. On iPhone, make sure the silent switch is off and the volume is up.</p>
-    <div id="ckRes" hidden><dl id="ckList"></dl><p id="ckLog" class="ckLog"></p></div>
   </section>
 </main>
 
 <script>
 {
-const L=[["ا","Alif","ā / a","like 'a' in father","أسد","asad","lion",1],["ب","Bā’","b","as in boy","باب","bāb","door"],["ت","Tā’","t","as in top","تفاح","tuffāḥ","apples"],["ث","Thā’","th","as in think","ثلج","thalj","snow"],["ج","Jīm","j","as in jam","جمل","jamal","camel"],["ح","Ḥā’","ḥ","a breathy h from the throat","حليب","ḥalīb","milk"],["خ","Khā’","kh","like 'ch' in Scottish loch","خبز","khubz","bread"],["د","Dāl","d","as in dog","دار","dār","house",1],["ذ","Dhāl","dh","like 'th' in this","ذهب","dhahab","gold",1],["ر","Rā’","r","a rolled r","رمل","raml","sand",1],["ز","Zāy","z","as in zoo","زيت","zayt","oil",1],["س","Sīn","s","as in sun","سمك","samak","fish"],["ش","Shīn","sh","as in ship","شمس","shams","sun"],["ص","Ṣād","ṣ","a heavy, deep s","صديق","ṣadīq","friend"],["ض","Ḍād","ḍ","a heavy, deep d","ضوء","ḍaw’","light"],["ط","Ṭā’","ṭ","a heavy, deep t","طائر","ṭā’ir","bird"],["ظ","Ẓā’","ẓ","a heavy 'th' as in this","ظل","ẓill","shade"],["ع","ʿAyn","ʿ","a squeeze in the throat","عين","ʿayn","eye"],["غ","Ghayn","gh","like a French gargled r","غيمة","ghayma","cloud"],["ف","Fā’","f","as in fun","فيل","fīl","elephant"],["ق","Qāf","q","a k from deep in the throat","قمر","qamar","moon"],["ك","Kāf","k","as in kite","كتاب","kitāb","book"],["ل","Lām","l","as in lamp","ليمون","laymūn","lemon"],["م","Mīm","m","as in moon","ماء","mā’","water"],["ن","Nūn","n","as in noon","نار","nār","fire"],["ه","Hā’","h","as in hat","هدية","hadiyya","gift"],["و","Wāw","w / ū","as in water, or 'oo'","ورد","ward","roses",1],["ي","Yā’","y / ī","as in yes, or 'ee'","يد","yad","hand"]].map(a=>({c:a[0],n:a[1],t:a[2],h:a[3],w:a[4],wt:a[5],wm:a[6],nj:!!a[7]}));
-const W=[["مرحبا","marḥaban","hello","Greetings"],["السلام عليكم","as-salāmu ʿalaykum","peace be upon you","Greetings"],["صباح الخير","ṣabāḥ al-khayr","good morning","Greetings"],["مساء الخير","masā’ al-khayr","good evening","Greetings"],["كيف حالك؟","kayfa ḥāluk?","how are you?","Greetings"],["مع السلامة","maʿa as-salāma","goodbye","Greetings"],["شكرا","shukran","thank you","Polite"],["عفوا","ʿafwan","you're welcome","Polite"],["من فضلك","min faḍlik","please","Polite"],["نعم","naʿam","yes","Polite"],["لا","lā","no","Polite"],["إن شاء الله","in shā’ Allāh","God willing","Polite"],["واحد","wāḥid","one","Numbers"],["اثنان","ithnān","two","Numbers"],["ثلاثة","thalātha","three","Numbers"],["أربعة","arbaʿa","four","Numbers"],["خمسة","khamsa","five","Numbers"],["قهوة","qahwa","coffee","Things"],["شاي","shāy","tea","Things"],["بيت","bayt","house","Things"],["كتاب","kitāb","book","Things"],["كبير","kabīr","big","Describing"],["صغير","ṣaghīr","small","Describing"],["جميل","jamīl","beautiful","Describing"]].map(a=>({a:a[0],t:a[1],e:a[2],g:a[3]}));
-const T="ـ",$=id=>document.getElementById(id);
+const $=id=>document.getElementById(id),T="ـ";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let S={view:"letters",li:1,wi:0,flip:false,cat:"All",mode:"l2s",m:{},c:0,s:0,b:0,q:null,fs:0,fd:{},fr:{},fq:null};
-try{const v=JSON.parse(localStorage.getItem("arabic-studio")||"null");if(v)Object.assign(S,v,{q:null,fq:null})}catch(e){}
-const keep=()=>{const{q,fq,...k}=S;return k};
-const save=()=>{try{localStorage.setItem("arabic-studio",JSON.stringify(keep()))}catch(e){}};
-const mk=(k)=>(S.m[k]||0)>=2;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+// letter, name, sound, sound picture, example, translit, meaning, non-joining, Cairo note
+const L=[
+["ا","Alif","ā / a","A long open 'aa', as in father. It also carries the hamza catch: أ.","أسد","asad","lion",1],
+["ب","Bā’","b","b, as in Bāb Zuwēla, the old gate of Cairo.","باب","bāb","door"],
+["ت","Tā’","t","A light t, tongue tip just behind the teeth.","تفاح","tuffāḥ","apples"],
+["ث","Thā’","th","th as in think: tongue tip between the teeth, no voice.","ثلج","talg","snow",0,"In Cairo it's usually t or s: تلاتة talāta, three."],
+["ج","Jīm","j / g","j as in jam in Classical Arabic.","جمل","gamal","camel",0,"Cairo's signature sound: a hard g, as in go. Gamal, not jamal."],
+["ح","Ḥā’","ḥ","Breathe on your glasses to fog them: a warm, raspy h, squeezed from the throat.","حليب","ḥalīb","milk"],
+["خ","Khā’","kh","Clearing your throat; the ch in Scottish loch.","خبز","khubz","bread"],
+["د","Dāl","d","A light d, as in door.","دار","dār","house",1],
+["ذ","Dhāl","dh","th as in this: tongue between the teeth, with voice.","ذهب","dahab","gold",1,"In Cairo it's usually d or z: dahab, gold."],
+["ر","Rā’","r","A tapped r, as in Spanish pero.","رمل","raml","sand",1],
+["ز","Zāy","z","z, as in Zamālik, the island district.","زيت","zēt","oil",1],
+["س","Sīn","s","A light s, as in sun.","سمك","samak","fish"],
+["ش","Shīn","sh","sh, as in shāriʿ, street.","شمس","shams","sun"],
+["ص","Ṣād","ṣ","A heavy s: tongue pulled low and back, lips a little rounded. The vowels around it darken.","صديق","ṣadīq","friend"],
+["ض","Ḍād","ḍ","A heavy d. So rare that Arabic is called the language of the ḍād.","ضوء","ḍaw’","light"],
+["ط","Ṭā’","ṭ","A heavy t: same spot as ت, tongue pulled back.","طائر","ṭā’ir","bird"],
+["ظ","Ẓā’","ẓ","A heavy th as in this.","ظل","ḍill","shade",0,"In Cairo it's usually a heavy z or d."],
+["ع","ʿAyn","ʿ","Squeeze your throat as if about to gag, then say 'a' through it. English has no letter for it.","عين","ʿēn","eye"],
+["غ","Ghayn","gh","Gargling water; a French r.","غيمة","ghēma","cloud"],
+["ف","Fā’","f","f, as in fūl, the fava beans of breakfast.","فيل","fīl","elephant"],
+["ق","Qāf","q","A k pushed right back to the throat.","قمر","ʾamar","moon",0,"In Cairo it's a little catch, like the break in uh-oh: ʾahwa for qahwa, coffee."],
+["ك","Kāf","k","k, as in kite.","كتاب","kitāb","book"],
+["ل","Lām","l","l, as in lamp.","ليمون","lamūn","lemon"],
+["م","Mīm","m","m, as in Maṣr.","ماء","mā’","water"],
+["ن","Nūn","n","n, as in Nīl, the Nile.","نار","nār","fire"],
+["ه","Hā’","h","A plain sigh, the h of hello. No rasp: compare ح, the foggy glasses.","هدية","hidiyya","gift"],
+["و","Wāw","w / ū","w as in water, or a long 'oo'.","ورد","ward","roses",1],
+["ي","Yā’","y / ī","y as in yes, or a long 'ee'.","يد","yad","hand"]
+].map(a=>({c:a[0],n:a[1],t:a[2],p:a[3],w:a[4],wt:a[5],wm:a[6],nj:!!a[7],eg:a[8]||""}));
+const LI=ch=>L.findIndex(l=>l.c===ch);
+const EX={"ء":["Hamza","ʾ","A catch in the throat, like the break in uh-oh."],"أ":["Alif with hamza","ʾa","A catch, then 'a'."],"إ":["Alif with hamza below","ʾi","A catch, then 'i'."],"آ":["Alif madda","ʾā","A catch, then a long 'aa'."],"ة":["Tā’ marbūṭa","-a","Only at the end of a word: an '-a' ending, often feminine."],"ى":["Alif maqṣūra","-ā","Only at the end: a long 'aa', written like ي without dots."],"ئ":["Hamza on a yā’ seat","ʾ","A catch in the throat."],"ؤ":["Hamza on a wāw seat","ʾ","A catch in the throat."]};
+const BASE={"أ":"ا","إ":"ا","آ":"ا"};
+const info=ch=>{const i=LI(ch);if(i>=0)return L[i];const e=EX[ch];return e?{c:ch,n:e[0],t:e[1],p:e[2],eg:""}:null};
+const strip=w=>w.replace(/[ً-ْٰـ؟?]/g,"");
+// Cairo signs: arabic, Egyptian reading, meaning, kind, note
+const C=[
+["مصر","Maṣr","Egypt","Places","Cairenes also call Cairo itself Maṣr."],
+["القاهرة","il-ʾĀhira","Cairo","Places","It means 'the victorious'. Hear the ق as a catch: ʾĀhira."],
+["النيل","in-Nīl","the Nile","Places","ال means 'the'. Before n its l melts away: in-Nīl."],
+["الأهرام","il-Ahrām","the Pyramids","Places","At Giza, on the western edge of greater Cairo."],
+["خان الخليلي","Khān il-Khalīli","Khan el-Khalili","Places","The great bazaar. Two خ: clear your throat twice."],
+["الأزهر","il-Azhar","al-Azhar","Places","Mosque and university, more than a thousand years old."],
+["الزمالك","iz-Zamālik","Zamalek","Places","The leafy island district in the middle of the Nile."],
+["باب زويلة","Bāb Zuwēla","Bab Zuweila","Places","A medieval city gate, built in 1092."],
+["سوق","sūʾ","market","Places","The ق becomes a catch again: sūʾ."],
+["شارع","shāriʿ","street","Streets","On nearly every blue street sign. It ends in the throat with ع."],
+["ميدان التحرير","Midān it-Taḥrīr","Tahrir Square","Streets","ميدان is square; تحرير is liberation. Foggy-glasses ح in the middle."],
+["كورنيش النيل","Kurnīsh in-Nīl","Nile Corniche","Streets","The riverside road, a word borrowed from French."],
+["مترو","metro","metro","Streets","A borrowed word, spelled sound by sound."],
+["خروج","khurūg","exit","Streets","In every metro station. Cairo says the ج as g."],
+["دخول","dukhūl","entrance","Streets","The opposite of خروج."],
+["صيدلية","ṣaydaliyya","pharmacy","Streets","Look for it on green signs. Ends in ة, the '-a' ending."],
+["قهوة","ʾahwa","coffee, café","Food","Coffee, and the street café where it's served."],
+["شاي","shāy","tea","Food","Strong and sweet, often with mint."],
+["كشري","koshari","koshari","Food","Rice, lentils and pasta with tomato sauce and crispy onions."],
+["فول","fūl","fava beans","Food","The classic Cairo breakfast, slow-cooked and mashed."],
+["طعمية","ṭaʿmiyya","Egyptian falafel","Food","Made from fava beans, not chickpeas."],
+["عيش","ʿēsh","bread","Food","The same word as 'life'."]
+].map(a=>({a:a[0],t:a[1],e:a[2],k:a[3],n:a[4]}));
+// Egyptian phrases
+const P=[
+["أهلاً","ahlan","hello","Greetings"],["السلام عليكم","is-salāmu ʿalēkum","peace be upon you","Greetings"],["صباح الخير","ṣabāḥ il-khēr","good morning","Greetings"],["صباح النور","ṣabāḥ in-nūr","good morning (the reply)","Greetings"],["إزيك؟","izzayyak?","how are you? (to a man)","Greetings"],["الحمد لله","il-ḥamdu lillāh","fine, thank God","Greetings"],["مع السلامة","maʿa s-salāma","goodbye","Greetings"],
+["شكراً","shukran","thank you","Everyday"],["عفواً","ʿafwan","you're welcome","Everyday"],["من فضلك","min faḍlak","please (to a man)","Everyday"],["أيوه","aywa","yes","Everyday"],["لأ","laʾ","no","Everyday"],["تمام","tamām","OK, great","Everyday"],["كويس","kwayyis","good","Everyday"],["معلش","maʿlesh","never mind, sorry","Everyday"],["يلا","yalla","let's go","Everyday"],["إن شاء الله","in shāʾ allāh","God willing","Everyday"],["كده","keda","like this","Everyday"],
+["عايز","ʿāyez","I want (a man says)","Out and about"],["فين؟","fēn?","where?","Out and about"],["بكام؟","bikām?","how much?","Out and about"],
+["واحد","wāḥid","one","Numbers"],["اتنين","itnēn","two","Numbers"],["تلاتة","talāta","three","Numbers"],["أربعة","arbaʿa","four","Numbers"],["خمسة","khamsa","five","Numbers"]
+].map(a=>({a:a[0],t:a[1],e:a[2],g:a[3]}));
+const F=[
+ {c:"بتث",n:"Bā’ family",d:["1 dot below","2 dots above","3 dots above"],x:"ن and ي take this same tooth shape at the start or middle of a word: نـ has 1 dot above, يـ has 2 dots below."},
+ {c:"جحخ",n:"Jīm family",d:["1 dot inside","no dot","1 dot above"],x:"Top to bottom: dot above is kh (clearing your throat), no dot is ḥ (foggy glasses), dot inside is j, or g in Cairo."},
+ {c:"دذ",n:"Dāl family",d:["no dot","1 dot above"],x:"Dāl sits on the line like a bent elbow. ر dips below the line."},
+ {c:"رز",n:"Rā’ family",d:["no dot","1 dot above"],x:"Both curve down below the line, unlike د and ذ, which stay on it."},
+ {c:"سش",n:"Sīn family",d:["no dots","3 dots above"],x:"Three teeth for both. The three dots of ش sit above the teeth, like the dots of ث."},
+ {c:"صض",n:"Ṣād family",d:["no dot","1 dot above"],x:"The closed loop marks a heavy, dark sound. The dot turns ṣ into ḍ."},
+ {c:"طظ",n:"Ṭā’ family",d:["no dot","1 dot above"],x:"A loop with a tall upright stroke. The dot changes ṭ to ẓ."},
+ {c:"عغ",n:"ʿAyn family",d:["no dot","1 dot above"],x:"Squeeze vs gargle. Same open hook in every position; only the dot differs."},
+ {c:"فق",n:"Fā’ family",d:["1 dot above","2 dots above"],x:"At the end of a word, ق also has a deeper, rounder tail than ف."}];
+const ST=[["Lips","Lips together, or teeth on the lip","بمفو"],["Between the teeth","Tongue tip peeks out","ثذ"],["Tongue tip","Just behind the top teeth","تدسزنلر"],["Heavy","Same spot, tongue pulled low and back","طضصظ",1],["Roof of the mouth","Middle of the tongue rises","شجي"],["Back of the mouth","Back of the tongue rises","كخغق"],["Throat","Squeezed inside the throat","حع"],["Deep throat","Right at the vocal cords","هءا"]];
+const SP=[["ه","ح","A plain sigh, or breath on your glasses to fog them."],["ح","خ","Foggy breath, or clearing your throat."],["ح","ع","The same throat squeeze: breath only, or with voice."],["خ","غ","Same spot: a scrape with no voice, a gargle with voice."],["ك","ق","k in the mouth, or pushed back to the throat (a catch in Cairo)."],["س","ص","Light s, or heavy s with darker vowels."],["د","ض","Light d, or heavy d."],["ت","ط","Light t, or heavy t."],["ذ","ظ","Light th, or heavy th."]];
+const IV=[0,1,2,4,7,14,30],NEED=5,SESS=10;
+const pad2=n=>String(n).padStart(2,"0");
+const dstr=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+const today=()=>dstr(new Date());
+const addD=(s,n)=>{const[y,m,d]=s.split("-").map(Number);return dstr(new Date(y,m-1,d+n))};
+let S={ver:2,view:"today",li:1,fs:0,fd:{},fr:{},m:{},due:{},days:[],wi:0,flip:false,cat:"All",ci:0,ck:"All",snd:"ح",ss:null};
+try{const v=JSON.parse(localStorage.getItem("arabic-studio")||"null");if(v){Object.assign(S,v);if(v.ver!==2){Object.keys(S.m).forEach(k=>{if(k[0]!=="L")delete S.m[k]});S.due=S.due||{};S.days=S.days||[];S.ver=2;S.view="today";S.ss=null}}}catch(e){}
+let fq=null,crev=false,chipSel=-1;
+const keep=()=>JSON.parse(JSON.stringify(S));
+const save=()=>{try{localStorage.setItem("arabic-studio",JSON.stringify(S))}catch(e){}};
+const lvl=k=>S.m[k]||0,mk=k=>lvl(k)>=2;
+function grade(k,ok){const t=today();if(ok){S.m[k]=lvl(k)+1;S.due[k]=addD(t,IV[Math.min(S.m[k],IV.length-1)])}else{S.m[k]=0;S.due[k]=t}if(!S.days.includes(t))S.days.push(t);if(S.days.length>120)S.days=S.days.slice(-120)}
+const need=w=>[...new Set([...strip(w)].map(ch=>BASE[ch]||ch).filter(ch=>LI(ch)>=0))];
+const missing=w=>need(w).filter(ch=>!mk("L"+LI(ch)));
+const ALL=()=>[...L.map((_,i)=>"L"+i),...P.map((_,i)=>"P"+i),...C.map((_,i)=>"C"+i)];
+function progress(){const a=ALL(),n=a.filter(mk).length;$("pN").textContent=n;$("pT").textContent=a.length;$("pBar").style.width=(n/a.length*100)+"%"}
+/* speech */
 const arVoice=()=>{try{return speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))}catch(e){return null}};
+function note(m){document.querySelectorAll(".saynote").forEach(n=>n.textContent=m)}
 function say(txt,log){const out=m=>{if(log)log(m)};try{const s=window.speechSynthesis;if(!s){out("This browser has no speech support.");return note("This browser has no speech support.")}
-const v=arVoice(),u=new SpeechSynthesisUtterance(txt);u.lang=v?v.lang:"ar-SA";if(v)u.voice=v;u.rate=.8;let started=false;
+const v=arVoice(),u=new SpeechSynthesisUtterance(txt);u.lang=v?v.lang:"ar-EG";if(v)u.voice=v;u.rate=.8;let started=false;
 u.onstart=()=>{started=true;out("Speaking now"+(v?" with "+v.name:"")+".")};u.onend=()=>out(started?"Finished speaking. If you heard nothing, check the volume and the silent switch.":"Ended without speaking.");u.onerror=e=>out("Speech error: "+(e.error||"unknown")+".");
 if(s.speaking||s.pending)s.cancel();s.resume();s.speak(u);
-setTimeout(()=>{if(!started){out("Speech never started. The browser blocked it or has no voice to use.");note("Speech didn't start. Try the sound check at the bottom of the page.")}},2500);
+setTimeout(()=>{if(!started){out("Speech never started. The browser blocked it or has no voice to use.");note("Speech didn't start. Try the sound check on the Today tab.")}},2500);
 if(!v&&s.getVoices().length)note("No Arabic voice found on this device; add one in your system's speech settings.")}catch(e){out("Speech failed: "+e.message);note("Speech failed on this device.")}}
-function note(m){document.querySelectorAll(".saynote").forEach(n=>n.textContent=m)}
 function check(){const r=[];let s;try{s=window.speechSynthesis}catch(e){}
 r.push(["Speech support",s?"Yes":"No"]);const all=s?s.getVoices():[],ar=all.filter(v=>/^ar/i.test(v.lang));
 r.push(["Voices the browser can see",String(all.length)]);r.push(["Arabic voices",ar.length?ar.map(v=>v.name+" ("+v.lang+")").join(", "):"None"]);
 r.push(["Opened inside a frame",window.self!==window.top?"Yes (claude.ai viewer)":"No"]);
 $("ckList").innerHTML=r.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");$("ckRes").hidden=false}
 $("ckRun").onclick=()=>{check();$("ckLog").textContent="Trying to say مرحبا …";say("مرحبا",m=>{$("ckLog").textContent=m;check()})};
-function progress(){const n=L.filter((x,i)=>mk("L"+i)).length+W.filter((x,i)=>mk("W"+i)).length;$("pN").textContent=n;$("pT").textContent=L.length+W.length;$("pBar").style.width=(n/(L.length+W.length)*100)+"%"}
-function forms(l){const f=[["Alone",l.c],["Start",l.nj?"":l.c+T],["Middle",l.nj?"":T+l.c+T],["End",T+l.c]];return f.map(([k,v])=>`<div class="${v?"":"na"}"><span class="ar">${v||l.c}</span><span>${k}</span></div>`).join("")}
-function study(){const l=L[S.li];$("study").innerHTML=`<p class="big ar" lang="ar">${l.c}</p><p class="name">${esc(l.n)} · ${esc(l.t)}<small>${esc(l.h)}</small></p><div class="forms" lang="ar">${forms(l)}</div>${l.nj?'<p class="note">This letter never joins to the letter after it, so it has no start or middle form.</p>':""}<div class="ex"><span class="ar" lang="ar">${l.w}</span><span><b>${esc(l.wt)}</b> · ${esc(l.wm)}</span></div><div class="row"><button class="btn" id="lp">Previous</button><button class="btn" id="ls">Listen</button><button class="btn pri" id="ln">Next</button></div><p class="note saynote"></p>`;$("lp").onclick=()=>{S.li=(S.li+L.length-1)%L.length;letters()};$("ln").onclick=()=>{S.li=(S.li+1)%L.length;letters()};$("ls").onclick=()=>say(l.w)}
+/* skyline */
+{let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;let g=`<path d="M60 84 L190 14 L320 84Z M270 84 L360 36 L450 84Z" fill="#fff" opacity=".09"/>`;
+for(let x=0;x<1200;){const k=r(),w=26+r()*50;if(k<.3){const h=36+r()*28;g+=`<rect x="${x+w/2-4}" y="${84-h}" width="8" height="${h}"/><rect x="${x+w/2-7}" y="${84-h*.7}" width="14" height="4"/><path d="M${x+w/2-4} ${84-h}L${x+w/2} ${84-h-12}L${x+w/2+4} ${84-h}Z"/>`}else if(k<.55){const h=14+r()*14,rr=w/2.4;g+=`<rect x="${x}" y="${84-h}" width="${w}" height="${h}"/><path d="M${x+w/2-rr} ${84-h}A${rr} ${rr} 0 0 1 ${x+w/2+rr} ${84-h}Z"/>`}else{const h=10+r()*30;g+=`<rect x="${x}" y="${84-h}" width="${w}" height="${h}"/>`}x+=w+r()*6}
+$("sky").innerHTML=`<g fill="#0a1d5e" opacity=".55">${g}</g>`}
+/* forms */
+const fforms=l=>l.nj?[["alone",l.c],["end of a word",T+l.c]]:[["alone",l.c],["start of a word",l.c+T],["middle of a word",T+l.c+T],["end of a word",T+l.c]];
+const famOf=ch=>F.find(f=>f.c.includes(ch));
+const stOf=ch=>ST.find(s=>s[2].includes(ch));
+/* ===== Today session ===== */
+function others(n,excl,cnt,prefer){const pool=shuf([...Array(n).keys()].filter(x=>!excl.includes(x)));const pre=(prefer||[]).filter(x=>!excl.includes(x));const out=[...new Set([...shuf(pre),...pool])];return out.slice(0,cnt)}
+function mkItem(k){const ty=k[0],i=+k.slice(1);
+ if(ty==="L"){const l=L[i];if(Math.random()<.5){const pre=[...(stOf(l.c)||["","",""])[2]].map(LI).filter(x=>x>=0);SP.forEach(p=>{if(p.includes(l.c))pre.push(LI(p[0]===l.c?p[1]:p[0]))});return{k,ty:"pic",i,o:shuf([i,...others(L.length,[i],3,pre)])}}
+  const fam=famOf(l.c),pre=fam?[...fam.c].map(LI):[];const fs=fforms(l);return{k,ty:"glyph",i,fm:rnd(fs),o:shuf([i,...others(L.length,[i],3,pre)])}}
+ if(ty==="C")return{k,ty:"C",i,o:shuf([i,...others(C.length,[i],3)])};
+ return{k,ty:"P",i,o:shuf([i,...others(P.length,[i],3)])}}
+function build(){const t=today(),keys=ALL().filter(k=>k[0]!=="C"||missing(C[+k.slice(1)].a).length===0);
+ const seen=k=>S.due[k]!=null,due=shuf(keys.filter(k=>seen(k)&&S.due[k]<=t)),fresh=keys.filter(k=>!seen(k)),rest=shuf(keys.filter(k=>seen(k)&&S.due[k]>t));
+ const fl=fresh.filter(k=>k[0]==="L"),fo=fresh.filter(k=>k[0]!=="L");let list=due.slice(0,SESS);
+ for(const k of [...fl.slice(0,3),...fo.slice(0,1),...rest,...fl.slice(3),...fo.slice(1)])if(list.length<SESS&&!list.includes(k))list.push(k);
+ S.ss={items:shuf(list).map(mkItem),n:0,res:[],ans:null,date:t,ups:0};save()}
+function label(it,o){if(it.ty==="pic")return L[o].c;if(it.ty==="glyph")return L[o].n+" · "+L[o].t;if(it.ty==="C")return C[o].t;return P[o].e}
+function sess(){const ss=S.ss;if(!ss){$("sess").innerHTML=`<h2>Today's practice</h2><p>Ten short questions mixing sound pictures, letter shapes, Cairo signs and phrases. New letters arrive three at a time; letters you know come back on a widening schedule: tomorrow, in two days, in four, a week…</p><div class="row" style="justify-content:flex-start"><button class="btn pri" id="ssGo">Start practice</button></div>`;$("ssGo").onclick=()=>{build();sess()};return}
+ const pips=`<div class="pips">${ss.items.map((_,j)=>`<i class="${j<ss.res.length?(ss.res[j]?"f":"x"):""}"></i>`).join("")}</div>`;
+ if(ss.n>=ss.items.length){const r=ss.res.filter(Boolean).length,t=addD(today(),1),tom=ALL().filter(k=>S.due[k]&&S.due[k]<=t).length;
+  $("sess").innerHTML=`${pips}<div class="done"><div class="num">${r}<small style="font-size:28px;color:var(--mute)"> / ${ss.items.length}</small></div><h2>${r>=8?"Lovely work.":r>=5?"Good session.":"That's how learning feels."}</h2><p>${ss.ups} ${ss.ups===1?"item":"items"} moved up a level. ${tom?tom+" will be ready again by tomorrow.":"Nothing is due tomorrow."}</p><p class="note">Misses aren't failures: they come straight back, which is exactly how memory gets built.</p><div class="row"><button class="btn pri" id="ssAgain">Another round</button></div></div>`;
+  $("ssAgain").onclick=()=>{build();sess()};return}
+ const it=ss.items[ss.n],a=ss.ans;let pr="";
+ if(it.ty==="pic")pr=`<p class="pic">“${esc(L[it.i].p.replace(/\s*\(.*?\)/,""))}”</p><p>Which letter makes this sound?</p>`;
+ else if(it.ty==="glyph")pr=`<span class="ar" lang="ar">${it.fm[1]}</span><span class="formlab">${esc(it.fm[0])}</span><p style="margin-top:8px">Which letter is this?</p>`;
+ else if(it.ty==="C")pr=`<div class="sign" style="max-width:360px;margin:0 auto 12px"><span class="ar" lang="ar">${C[it.i].a}</span><span class="en"></span></div><p>How do you read this sign?</p>`;
+ else pr=`<span class="ar" lang="ar" style="font-size:clamp(48px,8vw,76px)">${P[it.i].a}</span><p>What does it mean?</p>`;
+ let fb="";if(a!=null){if(it.ty==="pic"||it.ty==="glyph"){const l=L[it.i];fb=`${a===it.i?"Right: ":"It's "}<span class="ar" lang="ar" style="font-size:24px">${l.c}</span> ${esc(l.n)}, ${esc(l.t)}.`+(it.ty==="glyph"&&famOf(l.c)?" "+esc(famOf(l.c).d[[...famOf(l.c).c].indexOf(l.c)])+".":"")}
+  else if(it.ty==="C"){const c=C[it.i];fb=`${a===it.i?"Right: ":""}${esc(c.t)}, ${esc(c.e)}. ${esc(c.n)}`}else{const p=P[it.i];fb=`${a===it.i?"Right: ":""}${esc(p.t)}, ${esc(p.e)}.`}}
+ $("sess").innerHTML=`<div class="qhead"><span class="note">Today · ${ss.n+1} of ${ss.items.length}</span>${pips}</div><div class="qprompt">${pr}</div><div class="opts">${it.o.map(o=>`<button class="btn${it.ty==="pic"?" g":""}${a!=null&&o===it.i?" right":""}${a===o&&o!==it.i?" wrong":""}" data-so="${o}" ${a!=null?"disabled":""}>${esc(label(it,o))}</button>`).join("")}</div><p class="fb">${fb}</p><div class="row">${a!=null?`<button class="btn" id="ssSay">Listen</button><button class="btn pri" id="ssNext">${ss.n+1<ss.items.length?"Next":"See how it went"}</button>`:""}</div><p class="note saynote" style="text-align:center"></p>`;
+ if(a!=null){$("ssNext").onclick=()=>{ss.n++;ss.ans=null;save();sess();side()};$("ssNext").focus();$("ssSay").onclick=()=>say(it.ty==="C"?C[it.i].a:it.ty==="P"?P[it.i].a:L[it.i].w)}}
+$("sess").onclick=e=>{const b=e.target.closest("[data-so]");const ss=S.ss;if(!b||!ss||ss.ans!=null)return;const it=ss.items[ss.n],o=+b.dataset.so,ok=o===it.i;ss.ans=o;ss.res.push(ok);grade(it.k,ok);if(ok)ss.ups++;progress();save();sess()};
+function side(){const rd=C.map((c,i)=>({c,i,m:missing(c.a)})),ok=rd.filter(x=>!x.m.length),lock=rd.filter(x=>x.m.length).sort((a,b)=>a.m.length-b.m.length);
+ const nx=lock[0];$("cairoNow").innerHTML=`<h3>Cairo you can read</h3><div class="big2" style="margin:8px 0 12px">${ok.length}<small> of ${C.length} signs</small></div>${nx?`<div class="sign mini lock" style="max-width:240px"><span class="ar" lang="ar">${nx.c.a}</span><span class="en">${esc(nx.c.e)}</span></div><p style="margin:10px 0 0">Next to unlock: master <span class="ar" lang="ar" style="font-size:22px">${nx.m.join(" ")}</span> and you can read <b>${esc(nx.c.e)}</b>.</p>`:`<p>You can read every sign in the app. Time to visit.</p>`}`;
+ const st=F.findIndex((_,i)=>!S.fd[i]),dueN=ALL().filter(k=>S.due[k]&&S.due[k]<=today()).length;
+ $("path").innerHTML=[[dueN?`${dueN} ${dueN===1?"item":"items"} ready to review`:"Today's practice",S.ss&&S.ss.n<S.ss.items.length?"continue":"10 questions","today"],[st>=0?`Look-alikes, step ${st+1}`:"Look-alikes: mixed review",st>=0?F[st].c.split("").join(" "):"all done","pairs"],["The sound line","lips to throat","sounds"],[nx?`Read: ${nx.c.e}`:"Signs of Cairo",nx?"try it now":"all readable","cairo"]].map(([a,b,v],j)=>`<button class="btn" data-go="${v}" data-j="${j}">${esc(a)}<span>${esc(b)}</span></button>`).join("");
+ const t=today(),cells=[];for(let i=27;i>=0;i--){const d=addD(t,-i);cells.push(`<i class="${S.days.includes(d)?"f":""}${i===0?" t":""}" title="${d}"></i>`)}
+ $("days").innerHTML=cells.join("");const n=S.days.filter(d=>d>addD(t,-28)).length;$("daysNote").textContent=n?`${n} of the last 28 days. Little and often beats long and rare.`:"Each day you practise fills a square. Little and often beats long and rare."}
+$("path").onclick=e=>{const b=e.target.closest("[data-go]");if(!b)return;const v=b.dataset.go;if(v==="today"){if(!S.ss||S.ss.n>=S.ss.items.length)build();sess();$("sess").scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(v==="pairs"){const st=F.findIndex((_,i)=>!S.fd[i]);S.fs=st>=0?st:9;fq=null}if(v==="cairo"){const lock=C.map((c,i)=>({i,m:missing(c.a).length})).filter(x=>x.m).sort((a,b)=>a.m-b.m);if(lock[0])S.ci=lock[0].i;S.ck="All";crev=false}show(v)};
+/* ===== Letters ===== */
+function forms(l){return fforms({...l,nj:false}).map(([k,v],j)=>{const na=l.nj&&(j===1||j===2);return `<div class="${na?"na":""}"><span class="ar">${na?l.c:v}</span><span>${k.replace(" of a word","")}</span></div>`}).join("")}
+function study(){const l=L[S.li];$("study").innerHTML=`<p class="big ar" lang="ar">${l.c}</p><p class="name">${esc(l.n)} · ${esc(l.t)}</p><div class="forms" lang="ar">${forms(l)}</div>${l.nj?'<p class="note">This letter never joins to the letter after it, so it has no start or middle form.</p>':""}<div class="picture"><b>Sound picture</b>${esc(l.p)}</div>${l.eg?`<div class="cairo"><b>In Cairo</b>${esc(l.eg)}</div>`:""}<div class="ex"><span class="ar" lang="ar">${l.w}</span><span><b>${esc(l.wt)}</b> · ${esc(l.wm)}</span></div><div class="row"><button class="btn" id="lp">Previous</button><button class="btn" id="ls">Listen</button><button class="btn pri" id="ln">Next</button></div><p class="note saynote"></p>`;$("lp").onclick=()=>{S.li=(S.li+L.length-1)%L.length;letters()};$("ln").onclick=()=>{S.li=(S.li+1)%L.length;letters()};$("ls").onclick=()=>say(l.w)}
 function board(){$("board").innerHTML=L.map((l,i)=>`<button class="tile-b${i===S.li?" on":""}${mk("L"+i)?" m":""}" data-i="${i}" aria-label="${esc(l.n)}"><span class="ar">${l.c}</span><em>${esc(l.t.split(" ")[0])}</em></button>`).join("")}
 $("board").onclick=e=>{const b=e.target.closest("[data-i]");if(b){S.li=+b.dataset.i;letters()}};
 function letters(){study();board();save()}
-const cats=["All",...new Set(W.map(w=>w.g))];
-function wset(){return W.map((w,i)=>({...w,i})).filter(w=>S.cat==="All"||w.g===S.cat)}
-function words(){const ws=wset();if(!ws.some(w=>w.i===S.wi))S.wi=ws[0].i;const w=W[S.wi],p=ws.findIndex(x=>x.i===S.wi);
-$("fc").innerHTML=`<div><span class="cat">${esc(w.g)}</span><div class="ar" lang="ar">${w.a}</div><div class="tr">${esc(w.t)}</div>${S.flip?`<div class="mean">${esc(w.e)}</div>`:'<p class="note">Tap the card to see the meaning</p>'}</div>`;
-$("fCount").innerHTML=`Card ${p+1} of ${ws.length}${mk("W"+S.wi)?" · mastered":""}<br><span class="saynote"></span>`;
-$("cats").innerHTML=cats.map(c=>`<button class="btn" data-c="${esc(c)}" aria-pressed="${c===S.cat}">${esc(c)}</button>`).join("");
-$("wlist").innerHTML=ws.map(x=>`<li><span class="dot${mk("W"+x.i)?" m":""}"></span><span><b>${esc(x.e)}</b> <span class="note">${esc(x.t)}</span></span><span class="ar" lang="ar">${x.a}</span></li>`).join("");save()}
-const step=d=>{const ws=wset(),p=ws.findIndex(x=>x.i===S.wi);S.wi=ws[(p+d+ws.length)%ws.length].i;S.flip=false;words()};
-$("fc").onclick=()=>{S.flip=!S.flip;words()};$("fc").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();S.flip=!S.flip;words()}};
-$("fPrev").onclick=()=>step(-1);$("fNext").onclick=()=>step(1);$("fSay").onclick=()=>say(W[S.wi].a);
-$("fKnow").onclick=()=>{S.m["W"+S.wi]=Math.max(2,S.m["W"+S.wi]||0);progress();step(1)};
-$("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){S.cat=b.dataset.c;S.flip=false;words()}};
-const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function pick(n,k){const w=[...Array(n).keys()].map(i=>({i,w:mk(k+i)?1:4}));let r=Math.random()*w.reduce((s,x)=>s+x.w,0);for(const x of w){r-=x.w;if(r<=0)return x.i}return 0}
-function newQ(){const lm=S.mode==="l2s",n=lm?L.length:W.length,k=lm?"L":"W",i=pick(n,k);const o=shuf([i,...shuf([...Array(n).keys()].filter(x=>x!==i)).slice(0,3)]);S.q={i,o,k,done:null};quiz()}
-function lab(k,i){return S.mode==="l2s"?`${L[i].t}  (${L[i].n})`:S.mode==="w2e"?W[i].e:W[i].a}
-function quiz(){if(!S.q)return newQ();const q=S.q,mode=S.mode;
-const pr=mode==="l2s"?`<span class="ar" lang="ar">${L[q.i].c}</span><p>Which sound does this letter make?</p>`:mode==="w2e"?`<span class="ar" lang="ar" style="font-size:clamp(48px,8vw,84px)">${W[q.i].a}</span><p>${esc(W[q.i].t)} · what does it mean?</p>`:`<span style="font-size:clamp(32px,5vw,48px);font-weight:700;display:block">${esc(W[q.i].e)}</span><p>Choose the Arabic</p>`;
-$("quiz").innerHTML=`<div class="qprompt">${pr}</div><div class="opts">${q.o.map(o=>`<button class="btn${q.done!=null&&o===q.i?" right":""}${q.done===o&&o!==q.i?" wrong":""}${mode==="e2w"?" ar":""}" data-o="${o}" ${q.done!=null?"disabled":""} ${mode==="e2w"?'lang="ar" style="font-size:26px"':""}>${esc(lab(mode,o))}</button>`).join("")}</div><div class="row" style="min-height:44px">${q.done!=null?`<p class="note" style="align-self:center">${q.done===q.i?"Correct.":"Not quite. "+esc(mode==="l2s"?L[q.i].n+" sounds "+L[q.i].h:"")}</p><button class="btn pri" id="qn">Next question</button>`:""}</div>`;
-if(q.done!=null){const b=$("qn");b.onclick=newQ;b.focus()}
-$("sC").textContent=S.c;$("sS").textContent=S.s;$("sB").textContent=S.b}
-$("quiz").onclick=e=>{const b=e.target.closest("[data-o]");if(!b||S.q.done!=null)return;const o=+b.dataset.o,q=S.q,key=q.k+q.i;q.done=o;
-if(o===q.i){S.c++;S.s++;S.b=Math.max(S.b,S.s);S.m[key]=(S.m[key]||0)+1}else{S.s=0;S.m[key]=0}
-progress();quiz();save()};
-$("qmode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;S.mode=b.dataset.m;[...$("qmode").children].forEach(x=>x.setAttribute("aria-pressed",x===b));newQ();save()};
-let armed=false;$("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="Click again to confirm";$("resetMsg").textContent="";return}armed=false;S.m={};S.c=S.s=S.b=0;$("reset").textContent="Reset all progress";$("resetMsg").textContent="Progress cleared.";progress();newQ();board();words();save()};
-const F=[
- {c:"بتث",n:"Bā’ family",d:["1 dot below","2 dots above","3 dots above"],x:"ن and ي take this same tooth shape at the start or middle of a word: نـ has 1 dot above, يـ has 2 dots below."},
- {c:"جحخ",n:"Jīm family",d:["1 dot inside","no dot","1 dot above"],x:"Read the dot from top to bottom: above is kh, none is ḥ, inside is j."},
- {c:"دذ",n:"Dāl family",d:["no dot","1 dot above"],x:"Dāl sits on the line like a bent elbow. Don't confuse it with ر, which dips below the line."},
- {c:"رز",n:"Rā’ family",d:["no dot","1 dot above"],x:"Both curve down below the line, unlike د and ذ, which stay on it."},
- {c:"سش",n:"Sīn family",d:["no dots","3 dots above"],x:"Three teeth for both. The three dots of ش sit above the teeth, like the three dots of ث."},
- {c:"صض",n:"Ṣād family",d:["no dot","1 dot above"],x:"The closed loop marks a heavy, deep sound. The dot turns ṣ into ḍ."},
- {c:"طظ",n:"Ṭā’ family",d:["no dot","1 dot above"],x:"A loop with a tall upright stroke. Again the dot changes ṭ to ẓ."},
- {c:"عغ",n:"ʿAyn family",d:["no dot","1 dot above"],x:"The open hook shape is the same in every position; only the dot differs."},
- {c:"فق",n:"Fā’ family",d:["1 dot above","2 dots above"],x:"At the end of a word, ق also has a deeper, rounder tail than ف."}];
-const LI=ch=>L.findIndex(l=>l.c===ch);
-const fforms=l=>l.nj?[["alone",l.c],["end of a word",T+l.c]]:[["alone",l.c],["start of a word",l.c+T],["middle of a word",T+l.c+T],["end of a word",T+l.c]];
-const NEED=5;
-function rail(){const done=Object.keys(S.fd).filter(k=>S.fd[k]&&k<9).length;$("railNote").textContent=done+" of 9 families done. Get "+NEED+" right in a row to finish a step.";
+/* ===== Sounds ===== */
+function sounds(){$("metro").innerHTML=ST.map(s=>`<div class="st${s[3]?" heavy":""}"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><div class="ls">${[...s[2]].map(ch=>{const f=info(ch);return `<button class="chip${ch===S.snd?" on":""}" data-ch="${ch}"><span class="ar" lang="ar">${ch}</span><small>${esc(f.t.split(" ")[0])}</small></button>`}).join("")}</div></div>`).join("");
+ const f=info(S.snd),st=stOf(S.snd),i=LI(S.snd),prs=SP.filter(p=>p.includes(S.snd));
+ $("sndCard").innerHTML=`<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center"><span class="ar" lang="ar" style="font-size:96px;line-height:1.5;color:var(--lapis);display:block">${f.c}</span><div><h2>${esc(f.n)} · ${esc(f.t)}</h2><p class="note">${esc(st?st[0]+": "+st[1].toLowerCase():"")}</p></div></div><div class="picture"><b>Sound picture</b>${esc(f.p)}</div>${f.eg?`<div class="cairo"><b>In Cairo</b>${esc(f.eg)}</div>`:""}${prs.length?`<p style="margin:14px 0 0"><b>Feel the difference:</b> ${prs.map(p=>`<span class="ar" lang="ar" style="font-size:22px">${p[0]} / ${p[1]}</span> ${esc(p[2])}`).join("<br>")}</p>`:""}<div class="row" style="justify-content:flex-start;margin-top:14px">${i>=0?`<button class="btn" id="sSay">Listen: ${esc(L[i].wt)}</button><button class="btn" id="sGo">Open in Letters</button>`:""}</div><p class="note saynote"></p>`;
+ if(i>=0){$("sSay").onclick=()=>say(L[i].w);$("sGo").onclick=()=>{S.li=i;show("letters")}}
+ $("pairs").innerHTML=SP.map(p=>`<div class="pair"><span class="ar" lang="ar">${p[0]} ${p[1]}</span><p>${esc(p[2])}</p></div>`).join("");save()}
+$("metro").onclick=e=>{const b=e.target.closest("[data-ch]");if(b){S.snd=b.dataset.ch;sounds();if(innerWidth<820)$("sndCard").scrollIntoView({behavior:"smooth",block:"start"})}};
+/* ===== Look-alikes ===== */
+function rail(){const done=F.filter((_,i)=>S.fd[i]).length;$("railNote").textContent=done+" of 9 families done. Get "+NEED+" right in a row to finish a step.";
 $("rail").innerHTML=F.map((f,i)=>`<button class="step${i===S.fs?" on":""}${S.fd[i]?" done":""}" data-s="${i}" aria-label="Step ${i+1}: ${esc(f.n)}"><span class="num">Step ${i+1}</span><span class="ar" lang="ar">${[...f.c].join(" ")}</span></button>`).join("")+`<button class="step${S.fs===9?" on":""}${S.fd[9]?" done":""}" data-s="9"><span class="num">Review</span><span style="font-weight:700">Mixed</span></button>`}
-function cmp(){if(S.fs===9){$("cmp").innerHTML=`<h2>Mixed review</h2><p>Letters come from all nine families, in any position in a word. You choose between the letter and its look-alikes only, so the dots are what you have to read.</p><div class="fam" style="--n:3">${F.map(f=>`<div><span class="ar" lang="ar" style="font-size:34px">${[...f.c].join(" ")}</span><span class="w">${esc(f.n)}</span></div>`).join("")}</div>`;return}
-const f=F[S.fs];$("cmp").innerHTML=`<h2>Step ${S.fs+1}: ${esc(f.n)}</h2><p class="note" style="margin:4px 0 14px">Same body, different dots. Right to left, as you'd read them.</p><div class="fam" style="--n:${f.c.length}">${[...f.c].map((ch,j)=>{const l=L[LI(ch)];return `<div><span class="g ar" lang="ar">${ch}</span><b>${esc(l.n)} · ${esc(l.t)}</b><span class="d">${esc(f.d[j])}</span><span class="pf ar" lang="ar">${fforms(l).slice(1).map(x=>x[1]).reverse().join(" ")}</span><span class="w"><span class="ar" lang="ar">${l.w}</span> ${esc(l.wt)}, ${esc(l.wm)}</span></div>`}).join("")}</div><p class="tip">${esc(f.x)}</p>`}
-function newF(){const fi=S.fs===9?Math.floor(Math.random()*9):S.fs,f=F[fi],ids=[...f.c].map(LI);let i;do{i=ids[Math.floor(Math.random()*ids.length)]}while(S.fq&&ids.length>1&&i===S.fq.i&&Math.random()<.7);
-const fs=fforms(L[i]),fm=fs[Math.floor(Math.random()*fs.length)];S.fq={i,fi,fm,o:shuf(ids.slice()),done:null};drill()}
-function drill(){if(!S.fq)return newF();const q=S.fq,run=S.fr[S.fs]||0,l=L[q.i];
-$("drill").innerHTML=`<div class="pips" aria-label="${run} of ${NEED} in a row">${Array.from({length:NEED},(_,k)=>`<i class="${k<run?"f":""}"></i>`).join("")}</div><div class="qprompt"><span class="ar" lang="ar">${q.fm[1]}</span><span class="formlab">${esc(q.fm[0])}</span><p style="margin-top:8px">Which letter is this?</p></div><div class="opts">${q.o.map(o=>`<button class="btn${q.done!=null&&o===q.i?" right":""}${q.done===o&&o!==q.i?" wrong":""}" data-fo="${o}" ${q.done!=null?"disabled":""}>${esc(L[o].n)} · ${esc(L[o].t)}</button>`).join("")}</div><div class="row" style="min-height:44px">${q.done!=null?`<p class="note" style="align-self:center">${q.done===q.i?(run>=NEED&&S.fd[S.fs]&&q.fin?"Step complete. Nicely done.":"Correct."):"It's "+esc(l.n)+": "+esc(F[q.fi].d[[...F[q.fi].c].indexOf(l.c)])+"."}</p>${q.fin&&S.fs<9?`<button class="btn ok" id="fnext">Next step</button>`:""}<button class="btn pri" id="fq">Next letter</button>`:""}</div>`;
-if(q.done!=null){$("fq").onclick=newF;$("fq").focus();const n=$("fnext");if(n)n.onclick=()=>{S.fs++;S.fq=null;pairs()}}}
-$("drill").onclick=e=>{const b=e.target.closest("[data-fo]");if(!b||S.fq.done!=null)return;const o=+b.dataset.fo,q=S.fq,k="L"+q.i;q.done=o;
-if(o===q.i){S.fr[S.fs]=(S.fr[S.fs]||0)+1;S.m[k]=(S.m[k]||0)+1;if(S.fr[S.fs]>=NEED&&!S.fd[S.fs]){S.fd[S.fs]=true;q.fin=true}}else{S.fr[S.fs]=0;S.m[k]=0}
-progress();rail();drill();board();save()};
-$("rail").onclick=e=>{const b=e.target.closest("[data-s]");if(b){S.fs=+b.dataset.s;S.fq=null;pairs()}};
+function cmp(){if(S.fs===9){$("cmp").innerHTML=`<h2>Mixed review</h2><p>Letters come from all nine families, in any position in a word. You choose between each letter and its look-alikes, so the dots are what you have to read.</p><div class="fam" style="--n:3">${F.map(f=>`<div><span class="ar" lang="ar" style="font-size:34px">${[...f.c].join(" ")}</span><span class="w">${esc(f.n)}</span></div>`).join("")}</div>`;return}
+const f=F[S.fs];$("cmp").innerHTML=`<h2>Step ${S.fs+1}: ${esc(f.n)}</h2><p class="note" style="margin:4px 0 14px">Same body, different dots. Right to left, as you'd read them.</p><div class="fam" style="--n:${f.c.length}">${[...f.c].map((ch,j)=>{const l=L[LI(ch)];return `<div><span class="g ar" lang="ar">${ch}</span><b>${esc(l.n)} · ${esc(l.t)}</b><span class="d">${esc(f.d[j])}</span><span class="pf ar" lang="ar">${fforms(l).slice(1).map(x=>x[1]).reverse().join(" ")}</span><span class="w"><span class="ar" lang="ar">${l.w}</span> ${esc(l.wt)}, ${esc(l.wm)}</span></div>`}).join("")}</div><p class="picture">${esc(f.x)}</p>`}
+function newF(){const fi=S.fs===9?Math.floor(Math.random()*9):S.fs,f=F[fi],ids=[...f.c].map(LI);let i;do{i=rnd(ids)}while(fq&&ids.length>1&&i===fq.i&&Math.random()<.7);
+fq={i,fi,fm:rnd(fforms(L[i])),o:shuf(ids.slice()),done:null};drill()}
+function drill(){if(!fq)return newF();const q=fq,run=S.fr[S.fs]||0,l=L[q.i],F0=F[q.fi];
+$("drill").innerHTML=`<div class="pips" aria-label="${run} of ${NEED} in a row">${Array.from({length:NEED},(_,k)=>`<i class="${k<run?"f":""}"></i>`).join("")}</div><div class="qprompt"><span class="ar" lang="ar">${q.fm[1]}</span><span class="formlab">${esc(q.fm[0])}</span><p style="margin-top:8px">Which letter is this?</p></div><div class="opts">${q.o.map(o=>`<button class="btn${q.done!=null&&o===q.i?" right":""}${q.done===o&&o!==q.i?" wrong":""}" data-fo="${o}" ${q.done!=null?"disabled":""}>${esc(L[o].n)} · ${esc(L[o].t)}</button>`).join("")}</div><div class="row" style="min-height:44px">${q.done!=null?`<p class="note">${q.done===q.i?(q.fin?"Step complete. Nicely done.":"Correct."):"It's "+esc(l.n)+": "+esc(F0.d[[...F0.c].indexOf(l.c)])+"."}</p>${q.fin&&S.fs<9?`<button class="btn ok" id="fnext">Next step</button>`:""}<button class="btn pri" id="fqn">Next letter</button>`:""}</div>`;
+if(q.done!=null){$("fqn").onclick=newF;$("fqn").focus();const n=$("fnext");if(n)n.onclick=()=>{S.fs++;fq=null;pairs()}}}
+$("drill").onclick=e=>{const b=e.target.closest("[data-fo]");if(!b||fq.done!=null)return;const o=+b.dataset.fo,q=fq,ok=o===q.i;q.done=o;grade("L"+q.i,ok);
+if(ok){S.fr[S.fs]=(S.fr[S.fs]||0)+1;if(S.fr[S.fs]>=NEED&&!S.fd[S.fs]){S.fd[S.fs]=true;q.fin=true}}else S.fr[S.fs]=0;
+progress();rail();drill();save()};
+$("rail").onclick=e=>{const b=e.target.closest("[data-s]");if(b){S.fs=+b.dataset.s;fq=null;pairs()}};
 function pairs(){rail();cmp();drill();save()}
-function show(v){S.view=v;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));["letters","pairs","words","quiz"].forEach(x=>$("v-"+x).hidden=x!==v);if(v==="quiz")quiz();if(v==="pairs")pairs();save()}
+/* ===== Cairo ===== */
+const kinds=["All","Places","Streets","Food"];
+const cset=()=>C.map((c,i)=>({...c,i})).filter(c=>S.ck==="All"||c.k===S.ck);
+function cairo(){const c=C[S.ci],m=missing(c.a);
+ $("signBig").innerHTML=`<div class="sign"><span class="ar" lang="ar">${c.a}</span><span class="en">${crev?esc(c.e):""}</span></div>`;
+ $("chips").innerHTML=[...strip(c.a)].map((ch,j)=>{if(ch===" ")return `<span class="chip sp"></span>`;const f=info(ch),b=BASE[ch]||ch,nw=LI(b)>=0&&!mk("L"+LI(b));return `<button class="chip${nw?" new":""}${j===chipSel?" on":""}" data-j="${j}"><span class="ar" lang="ar">${ch}</span><small>${esc(f?f.t.split(" ")[0]:"")}</small></button>`}).join("");
+ const sel=chipSel>=0?info([...strip(c.a)][chipSel]):null;
+ $("chipInfo").innerHTML=sel?`<b>${esc(sel.n)} · ${esc(sel.t)}</b><br>${esc(sel.p)}`:(m.length?`Letters with a gold edge are new to you. Tap any letter, right to left, to hear its sound picture.`:`You know every letter here. Sound it out, right to left, then reveal.`);
+ $("reveal").innerHTML=crev?`<span class="tr">${esc(c.t)}</span><span class="mean">${esc(c.e)}</span><p class="note" style="margin:6px auto 12px;max-width:44ch">${esc(c.n)}</p><div class="row"><button class="btn ok" data-cg="1">I read it</button><button class="btn" data-cg="0">Not yet</button></div>`:"";
+ $("cRev").hidden=crev;
+ $("kinds").innerHTML=kinds.map(k=>`<button class="btn" data-k="${k}" aria-pressed="${k===S.ck}">${k}</button>`).join("");
+ const ok=C.filter(x=>!missing(x.a).length).length;$("signsHead").textContent=`Signs of Cairo · you can read ${ok} of ${C.length}`;
+ $("signs").innerHTML=cset().map(x=>{const mm=missing(x.a);return `<button data-ci="${x.i}" aria-label="${esc(x.e)}"><div class="sign mini${mm.length?" lock":""}"${x.i===S.ci?' style="outline:3px solid var(--sun);outline-offset:3px"':""}><span class="ar" lang="ar">${x.a}</span><span class="en">${esc(x.e)}</span></div><div class="need">${mm.length?`needs <span class="ar" lang="ar">${mm.join(" ")}</span>`:(mk("C"+x.i)?"read ✓":"ready to read")}</div></button>`}).join("");save()}
+$("chips").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;chipSel=+b.dataset.j;cairo()};
+$("signs").onclick=e=>{const b=e.target.closest("[data-ci]");if(!b)return;S.ci=+b.dataset.ci;crev=false;chipSel=-1;cairo();if(innerWidth<820)$("signBig").scrollIntoView({behavior:"smooth",block:"center"})};
+$("kinds").onclick=e=>{const b=e.target.closest("[data-k]");if(b){S.ck=b.dataset.k;cairo()}};
+const cstep=d=>{const cs=cset(),p=Math.max(0,cs.findIndex(x=>x.i===S.ci));S.ci=cs[(p+d+cs.length)%cs.length].i;crev=false;chipSel=-1;cairo()};
+$("cPrev").onclick=()=>cstep(-1);$("cNext").onclick=()=>cstep(1);$("cRev").onclick=()=>{crev=true;cairo()};$("cSay").onclick=()=>say(C[S.ci].a);
+$("reveal").onclick=e=>{const b=e.target.closest("[data-cg]");if(!b)return;grade("C"+S.ci,b.dataset.cg==="1");progress();cstep(1)};
+/* ===== Phrases ===== */
+const cats=["All",...new Set(P.map(w=>w.g))];
+const pset=()=>P.map((w,i)=>({...w,i})).filter(w=>S.cat==="All"||w.g===S.cat);
+function phrases(){const ws=pset();if(!ws.some(w=>w.i===S.wi))S.wi=ws[0].i;const w=P[S.wi],p=ws.findIndex(x=>x.i===S.wi);
+$("fc").innerHTML=`<div><span class="note">${esc(w.g)}</span><span class="ar" lang="ar">${w.a}</span><div class="tr">${esc(w.t)}</div>${S.flip?`<div class="mean">${esc(w.e)}</div>`:'<p class="note">Say it aloud, then tap to see the meaning</p>'}</div>`;
+$("fCount").innerHTML=`Card ${p+1} of ${ws.length}${mk("P"+S.wi)?" · mastered":""}<br><span class="saynote"></span>`;
+$("cats").innerHTML=cats.map(c=>`<button class="btn" data-c="${esc(c)}" aria-pressed="${c===S.cat}">${esc(c)}</button>`).join("");
+$("plist").innerHTML=ws.map(x=>`<li><span class="dot${mk("P"+x.i)?" m":""}"></span><span><b>${esc(x.e)}</b> <span class="note">${esc(x.t)}</span></span><span class="ar" lang="ar">${x.a}</span></li>`).join("");save()}
+const pstep=d=>{const ws=pset(),p=ws.findIndex(x=>x.i===S.wi);S.wi=ws[(p+d+ws.length)%ws.length].i;S.flip=false;phrases()};
+$("fc").onclick=()=>{S.flip=!S.flip;phrases()};$("fc").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();S.flip=!S.flip;phrases()}};
+$("fPrev").onclick=()=>pstep(-1);$("fNext").onclick=()=>pstep(1);$("fSay").onclick=()=>say(P[S.wi].a);
+$("fKnow").onclick=()=>{const k="P"+S.wi;if(lvl(k)<2){S.m[k]=1}grade(k,true);progress();pstep(1)};
+$("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){S.cat=b.dataset.c;S.flip=false;phrases()}};
+/* ===== shell ===== */
+let armed=false;$("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="Tap again to confirm";$("resetMsg").textContent="";return}armed=false;Object.assign(S,{m:{},due:{},days:[],fd:{},fr:{},ss:null,fs:0});fq=null;$("reset").textContent="Reset all progress";$("resetMsg").textContent="Progress cleared.";progress();render(S.view)};
+function render(v){if(v==="today"){sess();side()}if(v==="letters")letters();if(v==="sounds")sounds();if(v==="pairs")pairs();if(v==="cairo")cairo();if(v==="phrases")phrases()}
+function show(v){S.view=v;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));["today","letters","sounds","pairs","cairo","phrases"].forEach(x=>$("v-"+x).hidden=x!==v);render(v);save();const t=document.querySelector(`nav [data-v="${v}"]`);try{t.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}}
 document.querySelector("nav").onclick=e=>{const b=e.target.closest("[data-v]");if(b)show(b.dataset.v)};
-[...$("qmode").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===S.mode));
-try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
-letters();words();progress();show(S.view);
+try{speechSynthesis.getVoices()}catch(e){}
+progress();show(S.view);
 window.claude?.hot?.snapshot?.(keep);
 }
 </script>
