@@ -136,6 +136,15 @@ h3{font-size:17px;margin:0}
 .signs button:focus-visible .sign{outline:3px solid var(--sun);outline-offset:3px}
 .need{font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
 .need .ar{font-size:18px;color:var(--ink)}
+/* words */
+.mine summary{cursor:pointer;font-weight:700;font-size:17px;min-height:28px}
+.mine summary .note{font-weight:400;margin-left:6px}
+.mine .board{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));margin:14px 0}
+.mine .tile-b{aspect-ratio:auto;height:72px}
+.mine .tile-b .ar{font-size:26px;margin-bottom:20px}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.tick input{width:20px;height:20px;accent-color:var(--lapis);flex:none}
+.word{font-size:clamp(72px,12vw,120px);line-height:1.6;padding-top:20px;color:var(--lapis);display:block;text-align:center}
 /* metro */
 .metro{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin-top:8px}
 .st{position:relative;padding:40px 6px 0;text-align:center}
@@ -217,6 +226,7 @@ h3{font-size:17px;margin:0}
   <nav role="tablist">
     <button role="tab" aria-selected="true" data-v="today">Today</button>
     <button role="tab" aria-selected="false" data-v="letters">Letters</button>
+    <button role="tab" aria-selected="false" data-v="words">Words</button>
     <button role="tab" aria-selected="false" data-v="sounds">Sounds</button>
     <button role="tab" aria-selected="false" data-v="pairs">Look-alikes</button>
     <button role="tab" aria-selected="false" data-v="cairo">Cairo</button>
@@ -243,7 +253,7 @@ h3{font-size:17px;margin:0}
       </section>
       <section class="card">
         <h2>Start over</h2>
-        <p class="note" style="margin:6px 0 14px">Clears your levels, practice days and finished steps on this device.</p>
+        <p class="note" style="margin:6px 0 14px">Clears your levels, letters, practice days and finished steps on this device.</p>
         <div class="row" style="justify-content:flex-start"><button class="btn" id="reset">Reset all progress</button><span class="note" id="resetMsg"></span></div>
       </section>
     </div>
@@ -255,6 +265,17 @@ h3{font-size:17px;margin:0}
       <div class="bh"><h2>The alphabet</h2><p class="note">Reads right to left. Gold dot = mastered.</p></div>
       <div class="board" id="board"></div>
     </div>
+  </section>
+
+  <section id="v-words" class="two" hidden>
+    <details class="card mine" id="mine">
+      <summary>My letters <span class="note" id="mCount"></span></summary>
+      <p class="note" style="margin-top:10px">Tap every letter you can read, wherever you learnt it. Letters you master in this app are ticked for you.</p>
+      <div class="board" id="mBoard"></div>
+      <label class="tick"><input type="checkbox" id="mCh"> <span>Challenge me: allow one new letter per word</span></label>
+      <p id="mNext" style="margin:8px 0 0"></p>
+    </details>
+    <div class="card" id="wCard"></div>
   </section>
 
   <section id="v-sounds" hidden>
@@ -375,7 +396,7 @@ const C=[
 ["خروج","khurūg","exit","Streets","In every metro station. Cairo says the ج as g."],
 ["دخول","dukhūl","entrance","Streets","The opposite of خروج."],
 ["صيدلية","ṣaydaliyya","pharmacy","Streets","Look for it on green signs. Ends in ة, the '-a' ending."],
-["قهوة","ʾahwa","coffee, café","Food","Coffee, and the street café where it's served."],
+["قهوة","ʾahwa","coffee, café","Food","Coffee, and the street café where it's served. The word café comes from it, by way of Turkish."],
 ["شاي","shāy","tea","Food","Strong and sweet, often with mint."],
 ["كشري","koshari","koshari","Food","Rice, lentils and pasta with tomato sauce and crispy onions."],
 ["فول","fūl","fava beans","Food","The classic Cairo breakfast, slow-cooked and mashed."],
@@ -389,6 +410,22 @@ const P=[
 ["عايز","ʿāyez","I want (a man says)","Out and about"],["فين؟","fēn?","where?","Out and about"],["بكام؟","bikām?","how much?","Out and about"],
 ["واحد","wāḥid","one","Numbers"],["اتنين","itnēn","two","Numbers"],["تلاتة","talāta","three","Numbers"],["أربعة","arbaʿa","four","Numbers"],["خمسة","khamsa","five","Numbers"]
 ].map(a=>({a:a[0],t:a[1],e:a[2],g:a[3]}));
+// First words: arabic, Egyptian reading, meaning, note. Add new ones at the end: progress is saved by position.
+// Vowel marks are left off where Cairo says ē or ō, which Arabic has no mark for.
+const W=[
+["بَاب","bāb","door"],["بَابَا","bāba","dad"],["أَب","ab","father"],["بِنْت","bint","girl, daughter"],["بيت","bēt","house"],
+["نُور","nūr","light"],["نَار","nār","fire"],["تِين","tīn","figs"],["وَرْد","ward","roses"],["يوم","yōm","day"],
+["دَوَا","dawa","medicine"],["وَلَد","walad","boy"],["لَبَن","laban","milk"],["أَرْنَب","arnab","rabbit"],["كَلْب","kalb","dog"],
+["مَلِك","malik","king"],["سَمَك","samak","fish"],["شَمْس","shams","sun"],["موز","mōz","bananas"],["جَمَل","gamal","camel"],
+["فِيل","fīl","elephant"],["قَمَر","ʾamar","moon"],["غَالِي","ghāli","expensive"],["صَبَاح","ṣabāḥ","morning"],["ضيف","ḍēf","guest"],
+["طَبْلَة","ṭabla","drum"],["هِنَا","hina","here"],
+["زيت","zēt","oil","Spanish aceite comes from this word with its article: az-zayt."],
+["زيتون","zetūn","olives","Spanish aceituna comes from the same word."],
+["سُكَّر","sukkar","sugar","The source of Spanish azúcar, and related to French sucre."],
+["رُزّ","ruzz","rice","Spanish arroz comes from ar-ruzz, the word with its article."],
+["لَمُون","lamūn","lemons, limes","Related to Spanish limón."],
+["قُطْن","ʾuṭn","cotton","Spanish algodón and French coton both come from it."]
+].map(a=>({a:a[0],t:a[1],e:a[2],n:a[3]||""}));
 const F=[
  {c:"بتث",n:"Bā’ family",d:["1 dot below","2 dots above","3 dots above"],x:"ن and ي take this same tooth shape at the start or middle of a word: نـ has 1 dot above, يـ has 2 dots below."},
  {c:"جحخ",n:"Jīm family",d:["1 dot inside","no dot","1 dot above"],x:"Top to bottom: dot above is kh (clearing your throat), no dot is ḥ (foggy glasses), dot inside is j, or g in Cairo."},
@@ -406,16 +443,21 @@ const pad2=n=>String(n).padStart(2,"0");
 const dstr=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
 const today=()=>dstr(new Date());
 const addD=(s,n)=>{const[y,m,d]=s.split("-").map(Number);return dstr(new Date(y,m-1,d+n))};
-let S={ver:2,view:"today",li:1,fs:0,fd:{},fr:{},m:{},due:{},days:[],wi:0,flip:false,cat:"All",ci:0,ck:"All",snd:"ح",ss:null};
+let S={ver:2,view:"today",li:1,fs:0,fd:{},fr:{},m:{},due:{},days:[],kn:{},ch:false,w:null,wi:0,flip:false,cat:"All",ci:0,ck:"All",snd:"ح",ss:null};
 try{const v=JSON.parse(localStorage.getItem("arabic-studio")||"null");if(v){Object.assign(S,v);if(v.ver!==2){Object.keys(S.m).forEach(k=>{if(k[0]!=="L")delete S.m[k]});S.due=S.due||{};S.days=S.days||[];S.ver=2;S.view="today";S.ss=null}}}catch(e){}
-let fq=null,crev=false,chipSel=-1,famSel=-1;
+let fq=null,crev=false,chipSel=-1,famSel=-1,wrev=false,wSel=-1;
 const keep=()=>JSON.parse(JSON.stringify(S));
 const save=()=>{try{localStorage.setItem("arabic-studio",JSON.stringify(S))}catch(e){}};
 const lvl=k=>S.m[k]||0,mk=k=>lvl(k)>=2;
 function grade(k,ok){const t=today();if(ok){S.m[k]=lvl(k)+1;S.due[k]=addD(t,IV[Math.min(S.m[k],IV.length-1)])}else{S.m[k]=0;S.due[k]=t}if(!S.days.includes(t))S.days.push(t);if(S.days.length>120)S.days=S.days.slice(-120)}
 const need=w=>[...new Set([...strip(w)].map(ch=>BASE[ch]||ch).filter(ch=>LI(ch)>=0))];
-const missing=w=>need(w).filter(ch=>!mk("L"+LI(ch)));
-const ALL=()=>[...L.map((_,i)=>"L"+i),...P.map((_,i)=>"P"+i),...C.map((_,i)=>"C"+i)];
+// a letter is known if you ticked it, or mastered it here and haven't unticked it
+const knows=ch=>S.kn[ch]??(LI(ch)>=0&&mk("L"+LI(ch)));
+const missing=w=>need(w).filter(ch=>!knows(ch));
+// words also count ة, which is easy to miss when you're new
+const wmiss=w=>[...missing(w),...(w.includes("ة")&&!knows("ة")?["ة"]:[])];
+const canRead=k=>k[0]==="C"?!missing(C[+k.slice(1)].a).length:k[0]==="W"?!wmiss(W[+k.slice(1)].a).length:true;
+const ALL=()=>[...L.map((_,i)=>"L"+i),...W.map((_,i)=>"W"+i),...P.map((_,i)=>"P"+i),...C.map((_,i)=>"C"+i)];
 function progress(){const a=ALL(),n=a.filter(mk).length;$("pN").textContent=n;$("pT").textContent=a.length;$("pBar").style.width=(n/a.length*100)+"%"}
 /* speech */
 const arVoice=()=>{try{return speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))}catch(e){return null}};
@@ -446,32 +488,34 @@ function mkItem(k){const ty=k[0],i=+k.slice(1);
  if(ty==="L"){const l=L[i];if(Math.random()<.5){const pre=[...(stOf(l.c)||["","",""])[2]].map(LI).filter(x=>x>=0);SP.forEach(p=>{if(p.includes(l.c))pre.push(LI(p[0]===l.c?p[1]:p[0]))});return{k,ty:"pic",i,o:shuf([i,...others(L.length,[i],3,pre)])}}
   const fam=famOf(l.c),pre=fam?[...fam.c].map(LI):[];const fs=fforms(l);return{k,ty:"glyph",i,fm:rnd(fs),o:shuf([i,...others(L.length,[i],3,pre)])}}
  if(ty==="C")return{k,ty:"C",i,o:shuf([i,...others(C.length,[i],3)])};
+ if(ty==="W")return{k,ty:"W",i,o:shuf([i,...others(W.length,[i],3)])};
  return{k,ty:"P",i,o:shuf([i,...others(P.length,[i],3)])}}
-function build(){const t=today(),keys=ALL().filter(k=>k[0]!=="C"||missing(C[+k.slice(1)].a).length===0);
+function build(){const t=today(),keys=ALL().filter(canRead);
  const seen=k=>S.due[k]!=null,due=shuf(keys.filter(k=>seen(k)&&S.due[k]<=t)),fresh=keys.filter(k=>!seen(k)),rest=shuf(keys.filter(k=>seen(k)&&S.due[k]>t));
- const fl=fresh.filter(k=>k[0]==="L"),fo=fresh.filter(k=>k[0]!=="L");let list=due.slice(0,SESS);
- for(const k of [...fl.slice(0,3),...fo.slice(0,1),...rest,...fl.slice(3),...fo.slice(1)])if(list.length<SESS&&!list.includes(k))list.push(k);
+ const fl=fresh.filter(k=>k[0]==="L"),fw=fresh.filter(k=>k[0]==="W"),fo=fresh.filter(k=>k[0]!=="L"&&k[0]!=="W");let list=due.slice(0,SESS);
+ for(const k of [...fl.slice(0,3),...fw.slice(0,1),...fo.slice(0,1),...rest,...fl.slice(3),...fw.slice(1),...fo.slice(1)])if(list.length<SESS&&!list.includes(k))list.push(k);
  S.ss={items:shuf(list).map(mkItem),n:0,res:[],ans:null,date:t,ups:0};save()}
-function label(it,o){if(it.ty==="pic")return L[o].c;if(it.ty==="glyph")return L[o].n+" · "+L[o].t;if(it.ty==="C")return C[o].t;return P[o].e}
-function sess(){const ss=S.ss;if(!ss){$("sess").innerHTML=`<h2>Today's practice</h2><p>Ten short questions mixing sound pictures, letter shapes, Cairo signs and phrases. New letters arrive three at a time; letters you know come back on a widening schedule: tomorrow, in two days, in four, a week…</p><div class="row" style="justify-content:flex-start"><button class="btn pri" id="ssGo">Start practice</button></div>`;$("ssGo").onclick=()=>{build();sess()};return}
+function label(it,o){if(it.ty==="pic")return L[o].c;if(it.ty==="glyph")return L[o].n+" · "+L[o].t;if(it.ty==="C")return C[o].t;if(it.ty==="W")return W[o].t;return P[o].e}
+function sess(){const ss=S.ss;if(!ss){$("sess").innerHTML=`<h2>Today's practice</h2><p>Ten short questions mixing sound pictures, letter shapes, words you can read, Cairo signs and phrases. New letters arrive three at a time; letters you know come back on a widening schedule: tomorrow, in two days, in four, a week…</p><div class="row" style="justify-content:flex-start"><button class="btn pri" id="ssGo">Start practice</button></div>`;$("ssGo").onclick=()=>{build();sess()};return}
  const pips=`<div class="pips">${ss.items.map((_,j)=>`<i class="${j<ss.res.length?(ss.res[j]?"f":"x"):""}"></i>`).join("")}</div>`;
- if(ss.n>=ss.items.length){const r=ss.res.filter(Boolean).length,t=addD(today(),1),tom=ALL().filter(k=>S.due[k]&&S.due[k]<=t).length;
+ if(ss.n>=ss.items.length){const r=ss.res.filter(Boolean).length,t=addD(today(),1),tom=ALL().filter(k=>S.due[k]&&S.due[k]<=t&&canRead(k)).length;
   $("sess").innerHTML=`${pips}<div class="done"><div class="num">${r}<small style="font-size:28px;color:var(--mute)"> / ${ss.items.length}</small></div><h2>${r>=8?"Lovely work.":r>=5?"Good session.":"That's how learning feels."}</h2><p>${ss.ups} ${ss.ups===1?"item":"items"} moved up a level. ${tom?tom+" will be ready again by tomorrow.":"Nothing is due tomorrow."}</p><p class="note">Misses aren't failures: they come straight back, which is exactly how memory gets built.</p><div class="row"><button class="btn pri" id="ssAgain">Another round</button></div></div>`;
   $("ssAgain").onclick=()=>{build();sess()};return}
  const it=ss.items[ss.n],a=ss.ans;let pr="";
  if(it.ty==="pic")pr=`<p class="pic">“${esc(L[it.i].p.replace(/\s*\(.*?\)/,""))}”</p><p>Which letter makes this sound?</p>`;
  else if(it.ty==="glyph")pr=`<span class="ar" lang="ar">${it.fm[1]}</span><span class="formlab">${esc(it.fm[0])}</span><p style="margin-top:8px">Which letter is this?</p>`;
  else if(it.ty==="C")pr=`<div class="sign" style="max-width:360px;margin:0 auto 12px"><span class="ar" lang="ar">${C[it.i].a}</span><span class="en"></span></div><p>How do you read this sign?</p>`;
+ else if(it.ty==="W")pr=`<span class="ar" lang="ar">${W[it.i].a}</span><p>How do you read this word?</p>`;
  else pr=`<span class="ar" lang="ar" style="font-size:clamp(48px,8vw,76px)">${P[it.i].a}</span><p>What does it mean?</p>`;
  let fb="";if(a!=null){if(it.ty==="pic"||it.ty==="glyph"){const l=L[it.i];fb=`${a===it.i?"Right: ":"It's "}<span class="ar" lang="ar" style="font-size:24px">${l.c}</span> ${esc(l.n)}, ${esc(l.t)}.`+(it.ty==="glyph"&&famOf(l.c)?" "+esc(famOf(l.c).d[[...famOf(l.c).c].indexOf(l.c)])+".":"")}
-  else if(it.ty==="C"){const c=C[it.i];fb=`${a===it.i?"Right: ":""}${esc(c.t)}, ${esc(c.e)}. ${esc(c.n)}`}else{const p=P[it.i];fb=`${a===it.i?"Right: ":""}${esc(p.t)}, ${esc(p.e)}.`}}
+  else if(it.ty==="C"){const c=C[it.i];fb=`${a===it.i?"Right: ":""}${esc(c.t)}, ${esc(c.e)}. ${esc(c.n)}`}else if(it.ty==="W"){const w=W[it.i];fb=`${a===it.i?"Right: ":""}${esc(w.t)}, ${esc(w.e)}. ${esc(w.n)}`}else{const p=P[it.i];fb=`${a===it.i?"Right: ":""}${esc(p.t)}, ${esc(p.e)}.`}}
  $("sess").innerHTML=`<div class="qhead"><span class="note">Today · ${ss.n+1} of ${ss.items.length}</span>${pips}</div><div class="qprompt">${pr}</div><div class="opts">${it.o.map(o=>`<button class="btn${it.ty==="pic"?" g":""}${a!=null&&o===it.i?" right":""}${a===o&&o!==it.i?" wrong":""}" data-so="${o}" ${a!=null?"disabled":""}>${esc(label(it,o))}</button>`).join("")}</div><p class="fb">${fb}</p><div class="row">${a!=null?`<button class="btn" id="ssSay">Listen</button><button class="btn pri" id="ssNext">${ss.n+1<ss.items.length?"Next":"See how it went"}</button>`:""}</div><p class="note saynote" style="text-align:center"></p>`;
- if(a!=null){$("ssNext").onclick=()=>{ss.n++;ss.ans=null;save();sess();side()};$("ssNext").focus();$("ssSay").onclick=()=>say(it.ty==="C"?C[it.i].a:it.ty==="P"?P[it.i].a:L[it.i].w)}}
+ if(a!=null){$("ssNext").onclick=()=>{ss.n++;ss.ans=null;save();sess();side()};$("ssNext").focus();$("ssSay").onclick=()=>say(it.ty==="C"?C[it.i].a:it.ty==="W"?W[it.i].a:it.ty==="P"?P[it.i].a:L[it.i].w)}}
 $("sess").onclick=e=>{const b=e.target.closest("[data-so]");const ss=S.ss;if(!b||!ss||ss.ans!=null)return;const it=ss.items[ss.n],o=+b.dataset.so,ok=o===it.i;ss.ans=o;ss.res.push(ok);grade(it.k,ok);if(ok)ss.ups++;progress();save();sess()};
 function side(){const rd=C.map((c,i)=>({c,i,m:missing(c.a)})),ok=rd.filter(x=>!x.m.length),lock=rd.filter(x=>x.m.length).sort((a,b)=>a.m.length-b.m.length);
- const nx=lock[0];$("cairoNow").innerHTML=`<h3>Cairo you can read</h3><div class="big2" style="margin:8px 0 12px">${ok.length}<small> of ${C.length} signs</small></div>${nx?`<div class="sign mini lock" style="max-width:240px"><span class="ar" lang="ar">${nx.c.a}</span><span class="en">${esc(nx.c.e)}</span></div><p style="margin:10px 0 0">Next to unlock: master <span class="ar" lang="ar" style="font-size:22px">${nx.m.join(" ")}</span> and you can read <b>${esc(nx.c.e)}</b>.</p>`:`<p>You can read every sign in the app. Time to visit.</p>`}`;
- const st=F.findIndex((_,i)=>!S.fd[i]),dueN=ALL().filter(k=>S.due[k]&&S.due[k]<=today()).length;
- $("path").innerHTML=[[dueN?`${dueN} ${dueN===1?"item":"items"} ready to review`:"Today's practice",S.ss&&S.ss.n<S.ss.items.length?"continue":"10 questions","today"],[st>=0?`Look-alikes, step ${st+1}`:"Look-alikes: mixed review",st>=0?F[st].c.split("").join(" "):"all done","pairs"],["The sound line","lips to throat","sounds"],[nx?`Read: ${nx.c.e}`:"Signs of Cairo",nx?"try it now":"all readable","cairo"]].map(([a,b,v],j)=>`<button class="btn" data-go="${v}" data-j="${j}">${esc(a)}<span>${esc(b)}</span></button>`).join("");
+ const nx=lock[0];$("cairoNow").innerHTML=`<h3>Cairo you can read</h3><div class="big2" style="margin:8px 0 12px">${ok.length}<small> of ${C.length} signs</small></div>${nx?`<div class="sign mini lock" style="max-width:240px"><span class="ar" lang="ar">${nx.c.a}</span><span class="en">${esc(nx.c.e)}</span></div><p style="margin:10px 0 0">Next to unlock: learn <span class="ar" lang="ar" style="font-size:22px">${nx.m.join(" ")}</span> and you can read <b>${esc(nx.c.e)}</b>.</p>`:`<p>You can read every sign in the app. Time to visit.</p>`}`;
+ const st=F.findIndex((_,i)=>!S.fd[i]),dueN=ALL().filter(k=>S.due[k]&&S.due[k]<=today()&&canRead(k)).length,wn=W.filter(w=>!wmiss(w.a).length).length;
+ $("path").innerHTML=[[dueN?`${dueN} ${dueN===1?"item":"items"} ready to review`:"Today's practice",S.ss&&S.ss.n<S.ss.items.length?"continue":"10 questions","today"],["Words in your letters",wn?`${wn} to read`:"tick your letters","words"],[st>=0?`Look-alikes, step ${st+1}`:"Look-alikes: mixed review",st>=0?F[st].c.split("").join(" "):"all done","pairs"],["The sound line","lips to throat","sounds"],[nx?`Read: ${nx.c.e}`:"Signs of Cairo",nx?"try it now":"all readable","cairo"]].map(([a,b,v],j)=>`<button class="btn" data-go="${v}" data-j="${j}">${esc(a)}<span>${esc(b)}</span></button>`).join("");
  const t=today(),cells=[];for(let i=27;i>=0;i--){const d=addD(t,-i);cells.push(`<i class="${S.days.includes(d)?"f":""}${i===0?" t":""}" title="${d}"></i>`)}
  $("days").innerHTML=cells.join("");const n=S.days.filter(d=>d>addD(t,-28)).length;$("daysNote").textContent=n?`${n} of the last 28 days. Little and often beats long and rare.`:"Each day you practise fills a square. Little and often beats long and rare."}
 $("path").onclick=e=>{const b=e.target.closest("[data-go]");if(!b)return;const v=b.dataset.go;if(v==="today"){if(!S.ss||S.ss.n>=S.ss.items.length)build();sess();$("sess").scrollIntoView({behavior:"smooth",block:"start"});return}
@@ -505,12 +549,33 @@ if(ok){S.fr[S.fs]=(S.fr[S.fs]||0)+1;if(S.fr[S.fs]>=NEED&&!S.fd[S.fs]){S.fd[S.fs]
 progress();rail();drill();save()};
 $("rail").onclick=e=>{const b=e.target.closest("[data-s]");if(b){S.fs=+b.dataset.s;fq=null;pairs()}};
 function pairs(){rail();cmp();drill();save()}
+/* ===== Words ===== */
+const chipRow=(w,sel)=>[...strip(w)].map((ch,j)=>{if(ch===" ")return `<span class="chip sp"></span>`;const f=info(ch),b=BASE[ch]||ch,nw=(LI(b)>=0||b==="ة")&&!knows(b);return `<button class="chip${nw?" new":""}${j===sel?" on":""}" data-j="${j}"><span class="ar" lang="ar">${ch}</span><small>${esc(f?f.t.split(" ")[0]:"")}</small></button>`}).join("");
+const wpool=()=>W.map((_,i)=>i).filter(i=>wmiss(W[i].a).length<=(S.ch?1:0));
+function wpick(){const all=wpool(),left=all.filter(i=>!mk("W"+i));let c=left.length?left:all;if(c.length>1)c=c.filter(i=>i!==S.w);S.w=c.length?rnd(c):null;wrev=false;wSel=-1}
+function mineCard(){const ls=[...L.map(l=>l.c),"ة"],n=ls.filter(knows).length,can=W.filter(w=>!wmiss(w.a).length).length;
+ $("mCount").textContent=n?`${n} known, ${can} of ${W.length} words`:"none ticked yet";
+ $("mBoard").innerHTML=ls.map(ch=>`<button class="tile-b${knows(ch)?" on":""}" data-kn="${ch}" aria-pressed="${!!knows(ch)}" aria-label="${esc(info(ch).n)}"><span class="ar" lang="ar">${ch}</span><em>${esc(info(ch).t.split(" ")[0])}</em></button>`).join("");
+ $("mCh").checked=S.ch;
+ const gain={};W.forEach(w=>{const m=wmiss(w.a);if(m.length===1)gain[m[0]]=(gain[m[0]]||0)+1});const best=Object.keys(gain).sort((a,b)=>gain[b]-gain[a])[0];
+ $("mNext").innerHTML=n&&best?`Most useful letter to learn next: <span class="ar" lang="ar" style="font-size:24px">${best}</span> (${esc(info(best).t)}). It opens up ${gain[best]} more ${gain[best]===1?"word":"words"}.`:""}
+function wordCard(){if(S.w==null||!wpool().includes(S.w))wpick();
+ if(S.w==null){$("wCard").innerHTML=`<h2>Words in your letters</h2><p style="margin:8px 0 0">Tick the letters you can read under <b>My letters</b>, and you'll get words made only of those.${S.ch?"":" Or turn on the challenge to allow one new letter per word."}</p>`;save();return}
+ const w=W[S.w],nw=wmiss(w.a)[0],sel=wSel>=0?info([...strip(w.a)][wSel]):null;
+ $("wCard").innerHTML=`${nw?`<p style="text-align:center;margin:0"><span class="formlab" style="font-size:16px">New letter: <span class="ar" lang="ar" style="font-size:24px">${nw}</span> = ${esc(info(nw).t)}</span></p>`:""}<span class="word ar" lang="ar">${w.a}</span><div class="chips">${chipRow(w.a,wSel)}</div><p class="chipinfo note">${sel?`<b>${esc(sel.n)} · ${esc(sel.t)}</b><br>${esc(sel.p)}`:"Read it aloud, right to left, then reveal. Tap a letter if you're stuck."}</p>`
+ +(wrev?`<div class="reveal"><span class="tr">${esc(w.t)}</span><span class="mean">${esc(w.e)}</span>${w.n?`<p class="note" style="margin:6px auto 0;max-width:44ch">${esc(w.n)}</p>`:""}</div><div class="row" style="margin-top:14px"><button class="btn" data-w="say">Listen</button><button class="btn" data-w="no">Not yet</button><button class="btn ok" data-w="yes">I read it</button></div>`:`<div class="row" style="margin-top:14px"><button class="btn" data-w="skip">Skip</button><button class="btn pri" data-w="rev">Reveal</button></div>`)+`<p class="note saynote" style="text-align:center;margin-top:8px"></p>`;save()}
+function words(){mineCard();if(![...L.map(l=>l.c),"ة"].some(knows))$("mine").open=true;wordCard()}
+$("mBoard").onclick=e=>{const b=e.target.closest("[data-kn]");if(!b)return;const ch=b.dataset.kn;S.kn[ch]=!knows(ch);mineCard();wordCard();document.querySelector(`[data-kn="${ch}"]`).focus({preventScroll:true})};
+$("mCh").onchange=e=>{S.ch=e.target.checked;mineCard();wordCard()};
+$("wCard").onclick=e=>{const c=e.target.closest("[data-j]");if(c){wSel=+c.dataset.j;return wordCard()}
+ const b=e.target.closest("[data-w]");if(!b)return;const v=b.dataset.w;if(v==="say")return say(W[S.w].a);
+ if(v==="rev")wrev=true;else{if(v!=="skip"){grade("W"+S.w,v==="yes");progress()}wpick()}wordCard()};
 /* ===== Cairo ===== */
 const kinds=["All","Places","Streets","Food"];
 const cset=()=>C.map((c,i)=>({...c,i})).filter(c=>S.ck==="All"||c.k===S.ck);
 function cairo(){const c=C[S.ci],m=missing(c.a);
  $("signBig").innerHTML=`<div class="sign"><span class="ar" lang="ar">${c.a}</span><span class="en">${crev?esc(c.e):""}</span></div>`;
- $("chips").innerHTML=[...strip(c.a)].map((ch,j)=>{if(ch===" ")return `<span class="chip sp"></span>`;const f=info(ch),b=BASE[ch]||ch,nw=LI(b)>=0&&!mk("L"+LI(b));return `<button class="chip${nw?" new":""}${j===chipSel?" on":""}" data-j="${j}"><span class="ar" lang="ar">${ch}</span><small>${esc(f?f.t.split(" ")[0]:"")}</small></button>`}).join("");
+ $("chips").innerHTML=chipRow(c.a,chipSel);
  const sel=chipSel>=0?info([...strip(c.a)][chipSel]):null;
  $("chipInfo").innerHTML=sel?`<b>${esc(sel.n)} · ${esc(sel.t)}</b><br>${esc(sel.p)}`:(m.length?`Letters with a gold edge are new to you. Tap any letter, right to left, to hear its sound picture.`:`You know every letter here. Sound it out, right to left, then reveal.`);
  $("reveal").innerHTML=crev?`<span class="tr">${esc(c.t)}</span><span class="mean">${esc(c.e)}</span><p class="note" style="margin:6px auto 12px;max-width:44ch">${esc(c.n)}</p><div class="row"><button class="btn ok" data-cg="1">I read it</button><button class="btn" data-cg="0">Not yet</button></div>`:"";
@@ -538,9 +603,9 @@ $("fPrev").onclick=()=>pstep(-1);$("fNext").onclick=()=>pstep(1);$("fSay").oncli
 $("fKnow").onclick=()=>{const k="P"+S.wi;if(lvl(k)<2){S.m[k]=1}grade(k,true);progress();pstep(1)};
 $("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){S.cat=b.dataset.c;S.flip=false;phrases()}};
 /* ===== shell ===== */
-let armed=false;$("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="Tap again to confirm";$("resetMsg").textContent="";return}armed=false;Object.assign(S,{m:{},due:{},days:[],fd:{},fr:{},ss:null,fs:0});fq=null;$("reset").textContent="Reset all progress";$("resetMsg").textContent="Progress cleared.";progress();render(S.view)};
-function render(v){if(v==="today"){sess();side()}if(v==="letters")letters();if(v==="sounds")sounds();if(v==="pairs")pairs();if(v==="cairo")cairo();if(v==="phrases")phrases()}
-function show(v){S.view=v;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));["today","letters","sounds","pairs","cairo","phrases"].forEach(x=>$("v-"+x).hidden=x!==v);render(v);save();const t=document.querySelector(`nav [data-v="${v}"]`);try{t.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}}
+let armed=false;$("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="Tap again to confirm";$("resetMsg").textContent="";return}armed=false;Object.assign(S,{m:{},due:{},kn:{},w:null,days:[],fd:{},fr:{},ss:null,fs:0});fq=null;$("reset").textContent="Reset all progress";$("resetMsg").textContent="Progress cleared.";progress();render(S.view);save()};
+function render(v){if(v==="today"){sess();side()}if(v==="letters")letters();if(v==="words")words();if(v==="sounds")sounds();if(v==="pairs")pairs();if(v==="cairo")cairo();if(v==="phrases")phrases()}
+function show(v){S.view=v;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));["today","letters","words","sounds","pairs","cairo","phrases"].forEach(x=>$("v-"+x).hidden=x!==v);render(v);save();const t=document.querySelector(`nav [data-v="${v}"]`);try{t.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}}
 document.querySelector("nav").onclick=e=>{const b=e.target.closest("[data-v]");if(b)show(b.dataset.v)};
 try{speechSynthesis.getVoices()}catch(e){}
 progress();show(S.view);
